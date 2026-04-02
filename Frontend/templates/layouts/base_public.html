@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Plataforma institucional do Ecossistema-LabMaker para formação, projetos e articulação maker no Distrito Federal."
+    />
+    <title>{% block title %}{{ platform_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'build/main.css' %}" />
+    <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+    <script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+    <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+    <script src="{% static 'js/app.js' %}" defer></script>
+  </head>
+  <body class="public-shell" x-data="navegacaoPublica">
+    {% include "partials/navbar_public.html" %}
+
+    <main>
+      <div class="container-shell pt-4">
+        {% include "partials/alerts.html" %}
+      </div>
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include "partials/footer.html" %}
+  </body>
+</html>

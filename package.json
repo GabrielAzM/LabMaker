@@ -1,0 +1,19 @@
+{
+  "name": "labmaker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma institucional e acadêmica do Ecossistema-LabMaker.",
+  "scripts": {
+    "build:frontend": "node scripts/sync_frontend_vendor.mjs && npx @tailwindcss/cli -i ./Frontend/src/styles/app.css -o ./Frontend/static/build/main.css --minify",
+    "watch:frontend": "node scripts/sync_frontend_vendor.mjs && npx @tailwindcss/cli -i ./Frontend/src/styles/app.css -o ./Frontend/static/build/main.css --watch",
+    "check:frontend": "npx @tailwindcss/cli -i ./Frontend/src/styles/app.css -o ./Frontend/static/build/main.css"
+  },
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "alpinejs": "^3.15.10",
+    "htmx.org": "^2.0.8",
+    "lucide": "^1.7.0",
+    "tailwindcss": "^4.2.2"
+  }
+}

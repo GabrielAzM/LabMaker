@@ -1,0 +1,19 @@
+<section class="py-8 sm:py-12">
+  <div class="container-shell">
+    <div class="surface-panel surface-border grid gap-6 p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:p-10">
+      <div class="space-y-4">
+        <p class="section-kicker">{{ kicker }}</p>
+        <h2 class="text-3xl">{{ title }}</h2>
+        <p class="max-w-2xl text-base leading-7 text-zinc-300">{{ body }}</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+        {% if primary_url and primary_label %}
+          <a class="btn-primary" href="{{ primary_url }}">{{ primary_label }}</a>
+        {% endif %}
+        {% if secondary_url and secondary_label %}
+          <a class="btn-secondary" href="{{ secondary_url }}">{{ secondary_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

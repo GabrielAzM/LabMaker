@@ -1,0 +1,37 @@
+{% extends "layouts/base_public.html" %}
+
+{% block title %}Sobre | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% url 'accounts:entrar' as entrar_url %}
+  {% url 'accounts:cadastro' as cadastro_url %}
+  <section class="pb-12 pt-12 sm:pt-16 lg:pb-16 lg:pt-18">
+    <div class="container-shell space-y-8">
+      {% include "partials/hero.html" with eyebrow="Apresentação" title="Uma plataforma pensada para sustentar presença institucional e trabalho continuado." body="O Ecossistema-LabMaker organiza a comunicação pública e dá suporte ao funcionamento interno da rede de laboratórios maker com uma base digital única." primary_url=entrar_url primary_label="Entrar" secondary_url=cadastro_url secondary_label="Solicitar acesso" aside_eyebrow="Direção visual" aside_title="Clareza, permanência e leitura." aside_body="O front foi desenhado para parecer institucional sem excesso visual: bastante respiro, tipografia forte, contraste controlado e navegação objetiva." %}
+
+      <div class="grid gap-8 lg:grid-cols-3">
+        <article class="surface-panel p-8">
+          <p class="section-kicker">Integração</p>
+          <h2 class="mt-3 text-2xl">Uma base única</h2>
+          <p class="mt-4 text-base leading-7 text-zinc-400">
+            A plataforma reduz fragmentação e aproxima divulgação, jornadas de aprendizagem e acompanhamento das iniciativas.
+          </p>
+        </article>
+        <article class="surface-panel p-8">
+          <p class="section-kicker">Operação</p>
+          <h2 class="mt-3 text-2xl">Fluxos consistentes</h2>
+          <p class="mt-4 text-base leading-7 text-zinc-400">
+            A camada autenticada foi estruturada para crescer sem perder coerência, com componentes reutilizáveis e navegação previsível.
+          </p>
+        </article>
+        <article class="surface-panel p-8">
+          <p class="section-kicker">Manutenção</p>
+          <h2 class="mt-3 text-2xl">Documentação contínua</h2>
+          <p class="mt-4 text-base leading-7 text-zinc-400">
+            O projeto privilegia assets locais, versionamento, documentação técnica e evolução gradual da interface sem dependências desnecessárias.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+{% endblock %}

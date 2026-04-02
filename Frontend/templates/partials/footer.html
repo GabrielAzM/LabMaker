@@ -1,0 +1,37 @@
+<footer class="mt-20 border-t border-white/6 bg-ink-950/88">
+  <div class="container-shell grid gap-10 py-12 lg:grid-cols-[minmax(0,1.2fr)_repeat(2,minmax(0,0.8fr))]">
+    <div class="space-y-4">
+      <p class="section-kicker">Ecosistema-LabMaker</p>
+      <h2 class="text-2xl">Uma base digital sóbria para apresentar iniciativas e sustentar o trabalho contínuo da rede maker.</h2>
+      <p class="max-w-xl text-sm leading-7 text-zinc-400">
+        A frente pública mantém a comunicação clara. A área autenticada organiza acompanhamento acadêmico, projetos e operação cotidiana.
+      </p>
+    </div>
+    <div class="space-y-3">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Navegação</h3>
+      <div class="flex flex-col gap-2 text-sm text-zinc-300">
+        <a href="{% url 'portal:inicio' %}" class="hover:text-white">Início</a>
+        <a href="{% url 'portal:sobre' %}" class="hover:text-white">Sobre</a>
+        <a href="{% url 'portal:contato' %}" class="hover:text-white">Contato</a>
+      </div>
+    </div>
+    <div class="space-y-3">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Plataforma</h3>
+      <div class="flex flex-col gap-2 text-sm text-zinc-300">
+        {% if request.user.is_authenticated %}
+          <a href="{% url 'core:painel' %}" class="hover:text-white">Área interna</a>
+          <a href="{% url 'accounts:perfil' %}" class="hover:text-white">Perfil</a>
+        {% else %}
+          <a href="{% url 'accounts:entrar' %}" class="hover:text-white">Entrar</a>
+          <a href="{% url 'accounts:cadastro' %}" class="hover:text-white">Solicitar acesso</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/6">
+    <div class="container-shell flex flex-col gap-3 py-4 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+      <span>{{ platform_name }} © {{ current_year }}</span>
+      <span>Interface local, replicável e mantida no próprio projeto</span>
+    </div>
+  </div>
+</footer>

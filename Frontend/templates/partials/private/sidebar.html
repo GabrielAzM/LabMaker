@@ -1,0 +1,74 @@
+<aside class="fixed inset-y-0 left-0 z-40 w-72 border-r border-white/6 bg-ink-950/96 px-5 py-6 backdrop-blur-xl transition md:static md:block md:w-auto md:translate-x-0"
+       :class="menuAberto ? 'translate-x-0' : '-translate-x-full md:translate-x-0'">
+  <div class="flex h-full flex-col">
+    <div class="mb-8 flex items-center justify-between gap-3">
+      <a class="inline-flex items-center gap-3" href="{% url 'core:painel' %}">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-400 text-sm font-bold text-brand-950">LM</span>
+        <span class="min-w-0">
+          <strong class="block truncate text-sm font-semibold uppercase tracking-[0.14em] text-zinc-100">Ecosistema-LabMaker</strong>
+          <small class="block truncate text-xs text-zinc-500">Navegação interna</small>
+        </span>
+      </a>
+      <button type="button" class="btn-ghost md:hidden" @click="fecharMenu" aria-label="Fechar menu lateral">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <div class="mb-8 rounded-3xl border border-white/6 bg-white/[0.03] p-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Sessão atual</p>
+      <p class="mt-2 text-sm font-medium text-zinc-100">{{ request.user.full_name }}</p>
+      <p class="mt-1 text-sm text-zinc-500">
+        {% if request.user.primary_lab %}
+          {{ request.user.primary_lab.name }}
+        {% else %}
+          Plataforma LabMaker
+        {% endif %}
+      </p>
+    </div>
+
+    <nav class="space-y-2">
+      <a class="nav-link w-full justify-between{% if request.path == '/painel/' %} nav-link-active{% endif %}" href="{% url 'core:painel' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="layout-dashboard" class="h-4 w-4"></i><span>Painel</span></span>
+      </a>
+      <a class="nav-link w-full justify-between{% if '/labs/' in request.path %} nav-link-active{% endif %}" href="{% url 'labs:lista' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="building-2" class="h-4 w-4"></i><span>Laboratórios</span></span>
+      </a>
+      <a class="nav-link w-full justify-between{% if '/academico/' in request.path %} nav-link-active{% endif %}" href="{% url 'academic:inicio' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="graduation-cap" class="h-4 w-4"></i><span>Acadêmico</span></span>
+      </a>
+      <a class="nav-link w-full justify-between{% if '/projetos/' in request.path %} nav-link-active{% endif %}" href="{% url 'projects:lista' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="folders" class="h-4 w-4"></i><span>Projetos</span></span>
+      </a>
+      <a class="nav-link w-full justify-between{% if '/noticias-e-editais/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:lista-publicacoes' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="newspaper" class="h-4 w-4"></i><span>Publicações</span></span>
+      </a>
+      <a class="nav-link w-full justify-between{% if '/contas/perfil/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:perfil' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="user-round" class="h-4 w-4"></i><span>Perfil</span></span>
+      </a>
+      {% if can_review_approvals or pending_approvals_count %}
+        <a class="nav-link w-full justify-between{% if '/contas/aprovacoes/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:fila-aprovacoes' %}">
+          <span class="inline-flex items-center gap-3"><i data-lucide="shield-check" class="h-4 w-4"></i><span>Aprovações</span></span>
+          {% if pending_approvals_count %}
+            <span class="pill">{{ pending_approvals_count }}</span>
+          {% endif %}
+        </a>
+      {% endif %}
+      <a class="nav-link w-full justify-between{% if '/painel/documentacao/' in request.path %} nav-link-active{% endif %}" href="{% url 'ops_docs:indice' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="file-text" class="h-4 w-4"></i><span>Documentação</span></span>
+      </a>
+    </nav>
+
+    <div class="mt-auto pt-8">
+      <a class="btn-secondary w-full justify-center" href="{% url 'accounts:sair' %}">
+        <i data-lucide="log-out" class="h-4 w-4"></i>
+        <span>Encerrar sessão</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<div class="fixed inset-0 z-30 bg-black/40 backdrop-blur-[2px] md:hidden"
+     x-cloak
+     x-show="menuAberto"
+     x-transition.opacity.duration.200ms
+     @click="fecharMenu"></div>

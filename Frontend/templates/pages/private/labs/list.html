@@ -1,0 +1,57 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}Laboratórios | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% include "partials/breadcrumbs.html" with crumb_current="Laboratórios" %}
+
+  <section class="space-y-6">
+    <header class="space-y-4">
+      <p class="section-kicker">Rede ativa</p>
+      <h1 class="section-title">Laboratórios do ecossistema</h1>
+      <p class="section-copy">
+        Uma leitura direta dos espaços participantes, com foco em contexto, localização e continuidade das ações vinculadas a cada unidade.
+      </p>
+    </header>
+
+    <div class="grid gap-5 xl:grid-cols-2">
+      {% for lab in labs %}
+        <article class="surface-panel p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-3">
+              <p class="section-kicker">{{ lab.region }}</p>
+              <h2 class="text-2xl"><a class="hover:text-brand-300" href="{{ lab.get_absolute_url }}">{{ lab.name }}</a></h2>
+              <p class="text-sm leading-7 text-zinc-400">{{ lab.summary }}</p>
+            </div>
+            <a class="btn-secondary" href="{{ lab.get_absolute_url }}">Abrir</a>
+          </div>
+
+          <div class="detail-grid mt-6">
+            <div class="detail-item">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Localização</p>
+              <p class="mt-2 text-sm text-zinc-200">{{ lab.location }}</p>
+            </div>
+            <div class="detail-item">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Contato</p>
+              <p class="mt-2 text-sm text-zinc-200">
+                {% if lab.contact_email %}
+                  {{ lab.contact_email }}
+                {% else %}
+                  Definir canal institucional
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+          <div class="content-prose mt-6">
+            <p>{{ lab.description|truncatechars:260 }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state xl:col-span-2">
+          Ainda não há laboratórios ativos cadastrados para exibição nesta área.
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

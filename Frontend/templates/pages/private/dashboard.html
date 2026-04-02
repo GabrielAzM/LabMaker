@@ -1,0 +1,68 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}Painel | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  <section class="space-y-6">
+    <div>
+      <p class="section-kicker">Painel</p>
+      <h1 class="section-title mt-3">Uma visão organizada do que pede sua atenção agora.</h1>
+      <p class="section-copy mt-4">
+        A navegação interna foi desenhada para leitura rápida, foco operacional e continuidade do trabalho sem excesso de informação na primeira dobra.
+      </p>
+    </div>
+
+    <div class="surface-panel p-4 sm:p-5" x-data="abasPainel('{{ secao_inicial }}')">
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="btn-ghost"
+            :class="ativa === 'atividades' ? 'nav-link-active' : ''"
+            @click="selecionar('atividades')"
+            hx-get="{% url 'core:painel-secao' 'atividades' %}"
+            hx-target="#painel-secao"
+            hx-swap="innerHTML"
+          >
+            <i data-lucide="calendar-range" class="h-4 w-4"></i>
+            <span>Atividades</span>
+          </button>
+          <button
+            type="button"
+            class="btn-ghost"
+            :class="ativa === 'publicacoes' ? 'nav-link-active' : ''"
+            @click="selecionar('publicacoes')"
+            hx-get="{% url 'core:painel-secao' 'publicacoes' %}"
+            hx-target="#painel-secao"
+            hx-swap="innerHTML"
+          >
+            <i data-lucide="newspaper" class="h-4 w-4"></i>
+            <span>Publicações</span>
+          </button>
+          {% if coordination_enabled %}
+            <button
+              type="button"
+              class="btn-ghost"
+              :class="ativa === 'coordenacao' ? 'nav-link-active' : ''"
+              @click="selecionar('coordenacao')"
+              hx-get="{% url 'core:painel-secao' 'coordenacao' %}"
+              hx-target="#painel-secao"
+              hx-swap="innerHTML"
+            >
+              <i data-lucide="shield-check" class="h-4 w-4"></i>
+              <span>Coordenação</span>
+            </button>
+          {% endif %}
+        </div>
+        <a class="btn-secondary" href="{% url 'accounts:perfil' %}">
+          <i data-lucide="user-round" class="h-4 w-4"></i>
+          <span>Atualizar perfil</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div id="painel-secao">
+    {% include "partials/private/dashboard/activities.html" %}
+  </div>
+{% endblock %}

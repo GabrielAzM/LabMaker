@@ -1,0 +1,73 @@
+{% extends "layouts/base_public.html" %}
+
+{% block title %}Início | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  <section class="pb-14 pt-12 sm:pt-16 lg:pb-20 lg:pt-20">
+    <div class="container-shell">
+      {% comment %}Hero público sem exposição de módulos internos: a navegação funcional fica no painel autenticado.{% endcomment %}
+      {% if request.user.is_authenticated %}
+        {% url 'core:painel' as painel_url %}
+        {% url 'accounts:perfil' as perfil_url %}
+        {% include "partials/hero.html" with eyebrow="Ecossistema maker do DF" title="Uma presença digital única para formação, projetos e circulação de conhecimento maker." body="O Ecossistema-LabMaker reúne comunicação institucional e acesso aos ambientes de trabalho em uma interface clara, estável e preparada para uso contínuo." primary_url=painel_url primary_label="Abrir painel" secondary_url=perfil_url secondary_label="Ver perfil" aside_eyebrow="Visão institucional" aside_title="Um ponto de entrada sóbrio para uma rede pública em movimento." aside_body="A frente pública orienta, apresenta e acolhe. A operação diária segue em uma camada autenticada com navegação própria e leitura objetiva." %}
+      {% else %}
+        {% url 'accounts:entrar' as entrar_url %}
+        {% url 'accounts:cadastro' as cadastro_url %}
+        {% include "partials/hero.html" with eyebrow="Ecossistema maker do DF" title="Uma presença digital única para formação, projetos e circulação de conhecimento maker." body="O Ecossistema-LabMaker reúne comunicação institucional e acesso aos ambientes de trabalho em uma interface clara, estável e preparada para uso contínuo." primary_url=entrar_url primary_label="Entrar" secondary_url=cadastro_url secondary_label="Solicitar acesso" aside_eyebrow="Visão institucional" aside_title="Um ponto de entrada sóbrio para uma rede pública em movimento." aside_body="A frente pública orienta, apresenta e acolhe. A operação diária segue em uma camada autenticada com navegação própria e leitura objetiva." %}
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="pb-12 lg:pb-16">
+    <div class="container-shell">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <article class="surface-panel surface-border p-8 sm:p-10">
+          <p class="section-kicker">Sobre o ecossistema</p>
+          <h2 class="mt-3 section-title">Uma base comum para divulgar ações, organizar jornadas e sustentar memória técnica.</h2>
+          <div class="mt-5 space-y-4 text-base leading-8 text-zinc-300">
+            <p>
+              O LabMaker articula comunicação institucional, percursos formativos e acompanhamento de iniciativas em uma única estrutura digital.
+            </p>
+            <p>
+              A interface pública prioriza leitura, clareza e orientação. A área autenticada concentra o trabalho contínuo com uma linguagem visual mais funcional.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface-panel p-8 sm:p-10">
+          <p class="section-kicker">Eixos de atuação</p>
+          <div class="mt-5 space-y-6">
+            <div class="border-b border-white/6 pb-6">
+              <h3 class="text-2xl">Formação contínua</h3>
+              <p class="mt-3 text-base leading-7 text-zinc-400">
+                Trilhas, oficinas e turmas organizadas com uma experiência clara para acompanhamento e inscrição.
+              </p>
+            </div>
+            <div class="border-b border-white/6 pb-6">
+              <h3 class="text-2xl">Projetos colaborativos</h3>
+              <p class="mt-3 text-base leading-7 text-zinc-400">
+                Espaço para conectar equipes, acompanhar candidaturas e registrar evolução de iniciativas.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-2xl">Documentação aberta</h3>
+              <p class="mt-3 text-base leading-7 text-zinc-400">
+                Registro técnico e organizacional mantido de forma local, versionável e preparado para replicação.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {% if request.user.is_authenticated %}
+    {% url 'core:painel' as painel_url %}
+    {% url 'accounts:perfil' as perfil_url %}
+    {% include "partials/cta_section.html" with kicker="Próximo passo" title="Siga para a área adequada ao seu momento na plataforma." body="A entrada começa pela autenticação. Depois disso, a navegação interna conduz com mais foco para formações, projetos e acompanhamento cotidiano." primary_url=painel_url primary_label="Ir para a área interna" secondary_url=perfil_url secondary_label="Abrir perfil" %}
+  {% else %}
+    {% url 'accounts:entrar' as entrar_url %}
+    {% url 'accounts:cadastro' as cadastro_url %}
+    {% include "partials/cta_section.html" with kicker="Próximo passo" title="Siga para a área adequada ao seu momento na plataforma." body="A entrada começa pela autenticação. Depois disso, a navegação interna conduz com mais foco para formações, projetos e acompanhamento cotidiano." primary_url=entrar_url primary_label="Entrar" secondary_url=cadastro_url secondary_label="Solicitar acesso" %}
+  {% endif %}
+{% endblock %}

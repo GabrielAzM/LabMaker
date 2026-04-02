@@ -1,0 +1,57 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}Documentação | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% include "partials/breadcrumbs.html" with crumb_current="Documentação" %}
+
+  <section class="space-y-8">
+    <header class="space-y-4">
+      <p class="section-kicker">Documentação</p>
+      <h1 class="section-title">Arquivos gerados e histórico recente</h1>
+      <p class="section-copy">
+        Esta área reúne o resultado do gerador local de documentação e o rastro das execuções registradas no sistema.
+      </p>
+      <span class="pill">{{ docs_dir }}</span>
+    </header>
+
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">DOCX</p>
+          <h2 class="text-2xl">Arquivos disponíveis</h2>
+        </div>
+        <div class="space-y-4">
+          {% for file in generated_files %}
+            <article class="stack-item-compact">
+              <h3 class="text-base">{{ file.name }}</h3>
+              <p class="mt-2 break-all text-sm leading-7 text-zinc-400">{{ file }}</p>
+            </article>
+          {% empty %}
+            <div class="empty-state">Nenhum arquivo DOCX foi encontrado na pasta de saída configurada.</div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Histórico</p>
+          <h2 class="text-2xl">Execuções registradas</h2>
+        </div>
+        <div class="space-y-4">
+          {% for snapshot in snapshots %}
+            <article class="stack-item-compact">
+              <h3 class="text-base">{{ snapshot.generated_at|date:"d/m/Y H:i" }}</h3>
+              <p class="mt-2 break-all text-sm leading-7 text-zinc-400">{{ snapshot.output_path }}</p>
+              {% if snapshot.notes %}
+                <p class="mt-2 text-sm leading-7 text-zinc-300">{{ snapshot.notes }}</p>
+              {% endif %}
+            </article>
+          {% empty %}
+            <div class="empty-state">Ainda não há registros persistidos de geração da documentação.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </section>
+{% endblock %}

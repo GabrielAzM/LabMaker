@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+Backend/db.sqlite3
+Backend/media/
+backups/

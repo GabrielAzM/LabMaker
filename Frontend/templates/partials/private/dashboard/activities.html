@@ -1,0 +1,73 @@
+<div class="private-grid">
+  <section class="surface-panel p-6 sm:p-8">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <div>
+        <p class="section-kicker">Agenda pessoal</p>
+        <h2 class="text-2xl">Próximas atividades</h2>
+      </div>
+      <a class="btn-secondary" href="{% url 'academic:minhas-inscricoes' %}">Minhas inscrições</a>
+    </div>
+    <div class="stack-list">
+      {% for enrollment in upcoming_enrollments %}
+        <article class="stack-item">
+          <div class="space-y-2">
+            <h3 class="text-xl">{{ enrollment.class_group.formation.title }}</h3>
+            <p class="text-sm text-zinc-400">{{ enrollment.class_group.cohort_name }} • {{ enrollment.class_group.lab.name }}</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="pill">{{ enrollment.class_group.starts_at|date:"d/m/Y H:i" }}</span>
+              <span class="pill">{{ enrollment.get_status_display }}</span>
+            </div>
+          </div>
+          <a class="btn-secondary" href="{{ enrollment.class_group.get_absolute_url }}">Abrir turma</a>
+        </article>
+      {% empty %}
+        <div class="py-2">
+          <p>Nenhuma atividade futura vinculada ao seu perfil neste momento.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="space-y-6">
+    <section class="surface-panel p-6">
+      <div class="mb-5">
+        <p class="section-kicker">Projetos</p>
+        <h2 class="text-xl">Participações ativas</h2>
+      </div>
+      <div class="space-y-4">
+        {% for membership in project_memberships %}
+          <article class="stack-item-compact">
+            <h3 class="text-base">{{ membership.project.title }}</h3>
+            <p class="mt-1 text-sm text-zinc-400">{{ membership.project.lab.name }}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="pill">{{ membership.role_title }}</span>
+              <span class="pill">{{ membership.get_status_display }}</span>
+            </div>
+          </article>
+        {% empty %}
+          <p class="text-sm text-zinc-400">Você ainda não participa de projetos ativos.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="surface-panel p-6">
+      <div class="mb-5">
+        <p class="section-kicker">Coordenação</p>
+        <h2 class="text-xl">Projetos sob sua condução</h2>
+      </div>
+      <div class="space-y-4">
+        {% for project in coordinating_projects %}
+          <article class="stack-item-compact">
+            <h3 class="text-base">{{ project.title }}</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="pill">{{ project.lab.name }}</span>
+              <span class="pill">{{ project.get_status_display }}</span>
+            </div>
+          </article>
+        {% empty %}
+          <p class="text-sm text-zinc-400">Sem projetos sob sua coordenação no momento.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </aside>
+</div>

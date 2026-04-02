@@ -1,0 +1,50 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}Minhas inscrições | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% url 'academic:inicio' as academico_url %}
+  {% include "partials/breadcrumbs.html" with crumb_parent_label="Acadêmico" crumb_parent_url=academico_url crumb_current="Minhas inscrições" %}
+
+  <section class="space-y-6">
+    <header class="space-y-4">
+      <p class="section-kicker">Acompanhamento pessoal</p>
+      <h1 class="section-title">Inscrições vinculadas ao seu perfil</h1>
+      <p class="section-copy">
+        Consulte o status das turmas, acompanhe presença registrada e siga para certificados quando o percurso já estiver validado.
+      </p>
+    </header>
+
+    <div class="space-y-5">
+      {% for enrollment in enrollments %}
+        <article class="surface-panel p-6 sm:p-8">
+          <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start">
+            <div class="space-y-4">
+              <div>
+                <p class="section-kicker">{{ enrollment.class_group.lab.name }}</p>
+                <h2 class="mt-2 text-2xl">{{ enrollment.class_group.formation.title }}</h2>
+                <p class="mt-2 text-sm text-zinc-400">{{ enrollment.class_group.cohort_name }}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="pill">{{ enrollment.get_status_display }}</span>
+                <span class="pill">{{ enrollment.attendance_percentage }}% de presença</span>
+                <span class="pill">{{ enrollment.class_group.starts_at|date:"d/m/Y H:i" }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row xl:flex-col">
+              <a class="btn-secondary" href="{{ enrollment.class_group.get_absolute_url }}">Abrir turma</a>
+              {% if enrollment.attendance_percentage %}
+                <a class="btn-primary" href="{% url 'academic:baixar-certificado' enrollment.pk %}">Baixar certificado</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          Ainda não há inscrições registradas para o seu perfil.
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bahnschrift", "Arial Narrow", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-975: #08090c;
+  --color-ink-950: #0d0f14;
+  --color-ink-925: #13161d;
+  --color-surface-900: #171b23;
+  --color-surface-850: #1b2029;
+  --color-surface-800: #232a35;
+  --color-brand-50: #fff8dd;
+  --color-brand-100: #fff0b4;
+  --color-brand-300: #f9d24e;
+  --color-brand-400: #f3c537;
+  --color-brand-500: #ddaa10;
+  --color-brand-950: #221805;
+}
+
+:root {
+  --shell-width: 82rem;
+  --shadow-panel: 0 24px 52px rgba(0, 0, 0, 0.28);
+  --shadow-soft: 0 18px 42px rgba(0, 0, 0, 0.2);
+  --radius-panel: 1.75rem;
+  --radius-card: 1.25rem;
+}

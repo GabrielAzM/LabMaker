@@ -1,0 +1,33 @@
+<header class="topbar-blur sticky top-0 z-30">
+  <div class="mx-auto flex min-h-20 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        class="btn-ghost md:hidden"
+        @click="abrirMenu"
+        aria-label="Abrir menu lateral"
+      >
+        <i data-lucide="panel-left-open" class="h-4 w-4"></i>
+      </button>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Área autenticada</p>
+        <strong class="text-sm text-zinc-100">{{ request.user.full_name }}</strong>
+      </div>
+    </div>
+
+    <div class="hidden items-center gap-2 md:flex">
+      <a class="btn-ghost" href="{% url 'portal:inicio' %}">
+        <i data-lucide="external-link" class="h-4 w-4"></i>
+        <span>Site</span>
+      </a>
+      <a class="btn-ghost" href="{% url 'accounts:perfil' %}">
+        <i data-lucide="user-round" class="h-4 w-4"></i>
+        <span>Perfil</span>
+      </a>
+      <a class="btn-secondary" href="{% url 'accounts:sair' %}">
+        <i data-lucide="log-out" class="h-4 w-4"></i>
+        <span>Sair</span>
+      </a>
+    </div>
+  </div>
+</header>

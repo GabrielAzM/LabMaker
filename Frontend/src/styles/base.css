@@ -1,0 +1,87 @@
+@layer base {
+  html {
+    @apply bg-ink-975 text-zinc-100 scroll-smooth antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-ink-975 font-sans text-zinc-100;
+    background-image:
+      radial-gradient(circle at top right, rgba(243, 197, 55, 0.08), transparent 24rem),
+      linear-gradient(180deg, #090b0f 0%, #07080b 100%);
+  }
+
+  main {
+    @apply overflow-x-clip;
+  }
+
+  [x-cloak] {
+    display: none !important;
+  }
+
+  ::selection {
+    background: rgba(243, 197, 55, 0.22);
+    color: #fff8dd;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.03em] text-zinc-50;
+  }
+
+  p {
+    @apply text-zinc-300;
+  }
+
+  hr {
+    @apply border-zinc-800;
+  }
+
+  form {
+    @apply space-y-5;
+  }
+
+  form p {
+    @apply space-y-2;
+  }
+
+  label {
+    @apply block text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-zinc-400;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply w-full rounded-2xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-100 shadow-sm outline-none transition;
+    @apply placeholder:text-zinc-500 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/10;
+  }
+
+  textarea {
+    @apply min-h-28 resize-y;
+  }
+
+  .helptext {
+    @apply text-sm text-zinc-500;
+  }
+
+  .errorlist {
+    @apply space-y-1 text-sm text-rose-300;
+  }
+
+  table {
+    @apply w-full border-collapse;
+  }
+
+  th {
+    @apply border-b border-zinc-800 pb-3 text-left text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-zinc-500;
+  }
+
+  td {
+    @apply border-b border-zinc-900 py-4 align-top text-sm text-zinc-200;
+  }
+}

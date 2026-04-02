@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite3
+.pytest_cache/
+Backend/staticfiles/
+Backend/media/
+Docs/output/
+backups/

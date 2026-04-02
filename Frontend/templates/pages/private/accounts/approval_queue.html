@@ -1,0 +1,56 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}Aprovações | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% include "partials/breadcrumbs.html" with crumb_current="Aprovações" %}
+
+  <section class="space-y-6">
+    <header class="space-y-4">
+      <p class="section-kicker">Coordenação</p>
+      <h1 class="section-title">Fila de análise</h1>
+      <p class="section-copy">
+        Um fluxo direto para revisão de novos acessos, com leitura clara das solicitações e decisões centralizadas em um único espaço.
+      </p>
+    </header>
+
+    <div class="space-y-5">
+      {% for approval in approval_requests %}
+        <article class="surface-panel p-6 sm:p-8">
+          <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <div class="space-y-4">
+              <div>
+                <h2 class="text-2xl">{{ approval.user.full_name }}</h2>
+                <p class="mt-2 text-sm text-zinc-400">{{ approval.user.email }}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="pill">{{ approval.get_requested_role_display }}</span>
+                {% if approval.requested_lab %}<span class="pill">{{ approval.requested_lab.name }}</span>{% endif %}
+              </div>
+              <p class="text-sm leading-7 text-zinc-300">{{ approval.motivation }}</p>
+            </div>
+
+            <div class="surface-muted p-4">
+              <form method="post" action="{% url 'accounts:processar-aprovacao' approval.pk %}">
+                {% csrf_token %}
+                <p>
+                  <label for="notes_{{ approval.pk }}">Observações</label>
+                  <textarea id="notes_{{ approval.pk }}" name="notes" rows="4"></textarea>
+                </p>
+                <div class="flex flex-col gap-3 pt-2">
+                  <button type="submit" name="action" value="approve" class="btn-primary w-full">Aprovar</button>
+                  <button type="submit" name="action" value="reject" class="btn-secondary w-full">Rejeitar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <article class="surface-panel p-8">
+          <h2 class="text-2xl">Nenhuma pendência no momento</h2>
+          <p class="mt-3 text-zinc-400">A fila está vazia para o seu escopo atual de revisão.</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

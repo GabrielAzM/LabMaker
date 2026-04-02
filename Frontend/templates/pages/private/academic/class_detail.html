@@ -1,0 +1,162 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}{{ class_group.cohort_name }} | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% url 'academic:inicio' as academico_url %}
+  {% include "partials/breadcrumbs.html" with crumb_parent_label="Acadêmico" crumb_parent_url=academico_url crumb_section_label=class_group.formation.title crumb_section_url=class_group.formation.get_absolute_url crumb_current=class_group.cohort_name %}
+
+  <section class="space-y-8">
+    <header class="surface-panel p-8 sm:p-10">
+      <div class="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+        <div class="space-y-4">
+          <p class="section-kicker">Turma</p>
+          <h1 class="section-title">{{ class_group.cohort_name }}</h1>
+          <p class="section-copy">{{ class_group.formation.summary }}</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">{{ class_group.lab.name }}</span>
+            <span class="pill">{{ class_group.get_status_display }}</span>
+            <span class="pill">{{ class_group.starts_at|date:"d/m/Y H:i" }}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row xl:flex-col">
+          {% if can_manage %}
+            <a class="btn-primary" href="{% url 'academic:presenca' class_group.pk %}">Gerenciar presença</a>
+          {% endif %}
+
+          {% if enrollment %}
+            <a class="btn-secondary" href="{% url 'academic:minhas-inscricoes' %}">{{ enrollment.get_status_display }}</a>
+          {% elif request.user.is_approved %}
+            <form method="post" action="{% url 'academic:inscrever' class_group.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn-primary">Realizar inscrição</button>
+            </form>
+          {% else %}
+            <a class="btn-secondary" href="{% url 'accounts:perfil' %}">Acompanhar cadastro</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="detail-grid mt-8">
+        <div class="detail-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Período</p>
+          <p class="mt-2 text-sm text-zinc-200">{{ class_group.starts_at|date:"d/m/Y H:i" }} até {{ class_group.ends_at|date:"d/m/Y H:i" }}</p>
+        </div>
+        <div class="detail-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Espaço</p>
+          <p class="mt-2 text-sm text-zinc-200">
+            {% if class_group.room %}
+              {{ class_group.room }}
+            {% else %}
+              Definir espaço da turma
+            {% endif %}
+          </p>
+        </div>
+        <div class="detail-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Ocupação</p>
+          <p class="mt-2 text-sm text-zinc-200">{{ class_group.confirmed_enrollment_count }} de {{ class_group.enrollment_limit }} vagas</p>
+        </div>
+        <div class="detail-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Lista de espera</p>
+          <p class="mt-2 text-sm text-zinc-200">
+            {% if class_group.waiting_list_enabled %}
+              Ativa
+            {% else %}
+              Desativada
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Conteúdo</p>
+          <h2 class="text-2xl">Sobre a formação</h2>
+        </div>
+        <div class="content-prose">
+          <p>{{ class_group.formation.description }}</p>
+        </div>
+      </section>
+
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Sua situação</p>
+          <h2 class="text-2xl">Acompanhamento da inscrição</h2>
+        </div>
+        {% if enrollment %}
+          <div class="space-y-4">
+            <div class="detail-item">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Status</p>
+              <p class="mt-2 text-sm text-zinc-200">{{ enrollment.get_status_display }}</p>
+            </div>
+            <div class="detail-item">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Presença registrada</p>
+              <p class="mt-2 text-sm text-zinc-200">{{ enrollment.attendance_percentage }}%</p>
+            </div>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            {% if request.user.is_approved %}
+              Esta turma ainda não possui inscrição vinculada ao seu perfil.
+            {% else %}
+              Seu cadastro precisa ser aprovado para liberar inscrições acadêmicas.
+            {% endif %}
+          </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <section class="surface-panel p-6 sm:p-8">
+      <div class="mb-6">
+        <p class="section-kicker">Sessões</p>
+        <h2 class="text-2xl">Agenda da turma</h2>
+      </div>
+      <div class="stack-list">
+        {% for session in class_group.sessions.all %}
+          <article class="stack-item">
+            <div class="space-y-2">
+              <h3 class="text-xl">{{ session.title }}</h3>
+              {% if session.summary %}
+                <p class="text-sm leading-7 text-zinc-400">{{ session.summary }}</p>
+              {% endif %}
+              <div class="flex flex-wrap gap-2">
+                <span class="pill">{{ session.starts_at|date:"d/m/Y H:i" }}</span>
+                <span class="pill">{{ session.location }}</span>
+              </div>
+            </div>
+          </article>
+        {% empty %}
+          <div class="empty-state">Ainda não há sessões cadastradas para esta turma.</div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if can_manage %}
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="section-kicker">Gestão</p>
+            <h2 class="text-2xl">Participantes vinculados</h2>
+          </div>
+          <a class="btn-secondary" href="{% url 'academic:presenca' class_group.pk %}">Abrir presença</a>
+        </div>
+        <div class="stack-list">
+          {% for item in roster %}
+            <article class="stack-item">
+              <div class="space-y-2">
+                <h3 class="text-lg">{{ item.user.full_name }}</h3>
+                <p class="text-sm text-zinc-400">{{ item.user.email }}</p>
+              </div>
+              <span class="pill">{{ item.get_status_display }}</span>
+            </article>
+          {% empty %}
+            <div class="empty-state">Ainda não há participantes vinculados a esta turma.</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </section>
+{% endblock %}

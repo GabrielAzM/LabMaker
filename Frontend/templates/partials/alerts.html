@@ -1,0 +1,20 @@
+{% if messages %}
+  <div class="space-y-3">
+    {% for message in messages %}
+      <article
+        x-data="{ aberto: true }"
+        x-show="aberto"
+        x-transition.opacity.duration.200ms
+        class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% else %}alert-warning{% endif %}"
+      >
+        <div class="flex items-start gap-3">
+          <i data-lucide="{% if message.tags == 'success' %}badge-check{% else %}info{% endif %}" class="mt-0.5 h-4 w-4"></i>
+          <p class="text-sm leading-6">{{ message }}</p>
+        </div>
+        <button type="button" class="btn-ghost !px-2 !py-1" @click="aberto = false" aria-label="Fechar aviso">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}

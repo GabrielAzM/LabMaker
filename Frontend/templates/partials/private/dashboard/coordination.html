@@ -1,0 +1,38 @@
+<div class="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.8fr)]">
+  <section class="surface-panel p-6 sm:p-8">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <div>
+        <p class="section-kicker">Coordenação</p>
+        <h2 class="text-2xl">Solicitações em análise</h2>
+      </div>
+      <a class="btn-secondary" href="{% url 'accounts:fila-aprovacoes' %}">Abrir fila</a>
+    </div>
+    <div class="stack-list">
+      {% for approval in pending_approvals %}
+        <article class="stack-item">
+          <div class="space-y-2">
+            <h3 class="text-xl">{{ approval.user.full_name }}</h3>
+            <p class="text-sm text-zinc-400">{{ approval.user.email }}</p>
+            <p class="text-sm leading-7 text-zinc-400">{{ approval.motivation|truncatechars:220 }}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {% if approval.requested_lab %}<span class="pill">{{ approval.requested_lab.name }}</span>{% endif %}
+            <span class="pill">{{ approval.get_requested_role_display }}</span>
+          </div>
+        </article>
+      {% empty %}
+        <div class="py-2">
+          <p>Nenhuma solicitação pendente no seu escopo atual.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="surface-panel p-6">
+    <p class="section-kicker">Fluxo de revisão</p>
+    <h2 class="mt-3 text-xl">Entrada, validação e liberação</h2>
+    <p class="mt-4 text-sm leading-7 text-zinc-400">
+      A fila centraliza análise de novos perfis e mantém o histórico das decisões por laboratório.
+    </p>
+  </aside>
+</div>

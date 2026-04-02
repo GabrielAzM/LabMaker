@@ -1,0 +1,37 @@
+@layer utilities {
+  .text-measure {
+    max-width: 62ch;
+  }
+
+  .text-balance-pretty {
+    text-wrap: balance;
+  }
+
+  .surface-border {
+    position: relative;
+  }
+
+  .surface-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+
+  .mobile-data-grid td::before {
+    content: attr(data-label);
+    @apply mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-zinc-500 md:hidden;
+  }
+}

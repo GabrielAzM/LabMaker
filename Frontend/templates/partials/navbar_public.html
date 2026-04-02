@@ -1,0 +1,50 @@
+<header class="topbar-blur sticky top-0 z-40">
+  <div class="container-shell flex min-h-20 items-center justify-between gap-4">
+    <a class="inline-flex items-center gap-3 text-zinc-100" href="{% url 'portal:inicio' %}">
+      <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-400 text-sm font-bold text-brand-950">LM</span>
+      <span class="min-w-0">
+        <strong class="block truncate text-sm font-semibold tracking-[0.14em] uppercase">Ecosistema-LabMaker</strong>
+        <small class="block truncate text-xs text-zinc-500">Laboratórios maker do Distrito Federal</small>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="btn-ghost md:hidden"
+      @click="alternar"
+      :aria-expanded="aberta.toString()"
+      aria-label="Abrir navegação"
+    >
+      <i data-lucide="menu" class="h-4 w-4"></i>
+      <span>Menu</span>
+    </button>
+
+    <nav class="hidden items-center gap-2 md:flex">
+      {% if request.user.is_authenticated %}
+        <a class="nav-link-strong" href="{% url 'core:painel' %}">Abrir painel</a>
+        <a class="nav-link{% if '/contas/perfil/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:perfil' %}">Perfil</a>
+        <a class="btn-secondary" href="{% url 'accounts:sair' %}">Sair</a>
+      {% else %}
+        <a class="nav-link{% if request.path == '/' %} nav-link-active{% endif %}" href="{% url 'portal:inicio' %}">Início</a>
+        <a class="nav-link{% if '/sobre/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:sobre' %}">Sobre</a>
+        <a class="nav-link-strong{% if '/contas/entrar/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:entrar' %}">Entrar</a>
+        <a class="btn-primary" href="{% url 'accounts:cadastro' %}">Solicitar acesso</a>
+      {% endif %}
+    </nav>
+  </div>
+
+  <div class="border-t border-white/6 md:hidden" x-cloak x-show="aberta" x-transition.opacity.duration.200ms>
+    <nav class="container-shell flex flex-col gap-2 py-4">
+      {% if request.user.is_authenticated %}
+        <a class="nav-link" href="{% url 'core:painel' %}" @click="fechar">Abrir painel</a>
+        <a class="nav-link" href="{% url 'accounts:perfil' %}" @click="fechar">Perfil</a>
+        <a class="btn-secondary" href="{% url 'accounts:sair' %}" @click="fechar">Sair</a>
+      {% else %}
+        <a class="nav-link" href="{% url 'portal:inicio' %}" @click="fechar">Início</a>
+        <a class="nav-link" href="{% url 'portal:sobre' %}" @click="fechar">Sobre</a>
+        <a class="nav-link" href="{% url 'accounts:entrar' %}" @click="fechar">Entrar</a>
+        <a class="btn-primary" href="{% url 'accounts:cadastro' %}" @click="fechar">Solicitar acesso</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,17 @@
+{% if crumb_current %}
+  <nav aria-label="Breadcrumb" class="mb-6 text-sm text-zinc-500">
+    <ol class="flex flex-wrap items-center gap-2">
+      <li><a class="hover:text-zinc-200" href="{% url 'core:painel' %}">Painel</a></li>
+      {% if crumb_parent_label and crumb_parent_url %}
+        <li aria-hidden="true">/</li>
+        <li><a class="hover:text-zinc-200" href="{{ crumb_parent_url }}">{{ crumb_parent_label }}</a></li>
+      {% endif %}
+      {% if crumb_section_label and crumb_section_url %}
+        <li aria-hidden="true">/</li>
+        <li><a class="hover:text-zinc-200" href="{{ crumb_section_url }}">{{ crumb_section_label }}</a></li>
+      {% endif %}
+      <li aria-hidden="true">/</li>
+      <li class="text-zinc-300">{{ crumb_current }}</li>
+    </ol>
+  </nav>
+{% endif %}

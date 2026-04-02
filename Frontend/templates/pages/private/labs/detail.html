@@ -1,0 +1,124 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}{{ lab.name }} | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% url 'labs:lista' as laboratorios_url %}
+  {% include "partials/breadcrumbs.html" with crumb_parent_label="Laboratórios" crumb_parent_url=laboratorios_url crumb_current=lab.name %}
+
+  <section class="space-y-8">
+    <header class="surface-panel p-8 sm:p-10">
+      <p class="section-kicker">{{ lab.region }}</p>
+      <h1 class="mt-3 section-title">{{ lab.name }}</h1>
+      <p class="section-copy mt-4">{{ lab.summary }}</p>
+
+      <div class="detail-grid mt-8">
+        <div class="detail-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Localização</p>
+          <p class="mt-2 text-sm text-zinc-200">{{ lab.location }}</p>
+        </div>
+        <div class="detail-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Contato</p>
+          <p class="mt-2 text-sm text-zinc-200">
+            {% if lab.contact_email %}
+              {{ lab.contact_email }}
+            {% else %}
+              Definir e-mail institucional
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="content-prose mt-8">
+        <p>{{ lab.description }}</p>
+      </div>
+    </header>
+
+    <div class="grid gap-6 xl:grid-cols-2">
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Formações</p>
+          <h2 class="text-2xl">Percursos e oficinas</h2>
+        </div>
+        <div class="stack-list">
+          {% for formation in formations %}
+            <article class="stack-item">
+              <div class="space-y-2">
+                <h3 class="text-xl">{{ formation.title }}</h3>
+                <p class="text-sm leading-7 text-zinc-400">{{ formation.summary }}</p>
+              </div>
+              <a class="btn-secondary" href="{{ formation.get_absolute_url }}">Abrir</a>
+            </article>
+          {% empty %}
+            <div class="empty-state">Nenhuma formação publicada foi vinculada a este laboratório até o momento.</div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Turmas</p>
+          <h2 class="text-2xl">Ofertas em andamento</h2>
+        </div>
+        <div class="stack-list">
+          {% for class_group in class_groups %}
+            <article class="stack-item">
+              <div class="space-y-2">
+                <h3 class="text-xl">{{ class_group.cohort_name }}</h3>
+                <p class="text-sm text-zinc-400">{{ class_group.formation.title }}</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="pill">{{ class_group.starts_at|date:"d/m/Y H:i" }}</span>
+                  <span class="pill">{{ class_group.get_status_display }}</span>
+                </div>
+              </div>
+              <a class="btn-secondary" href="{{ class_group.get_absolute_url }}">Abrir</a>
+            </article>
+          {% empty %}
+            <div class="empty-state">Nenhuma turma cadastrada está disponível para este laboratório.</div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Projetos</p>
+          <h2 class="text-2xl">Iniciativas relacionadas</h2>
+        </div>
+        <div class="stack-list">
+          {% for project in projects %}
+            <article class="stack-item">
+              <div class="space-y-2">
+                <h3 class="text-xl">{{ project.title }}</h3>
+                <p class="text-sm leading-7 text-zinc-400">{{ project.summary }}</p>
+              </div>
+              <a class="btn-secondary" href="{{ project.get_absolute_url }}">Abrir</a>
+            </article>
+          {% empty %}
+            <div class="empty-state">Ainda não há projetos públicos associados a esta unidade.</div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Publicações</p>
+          <h2 class="text-2xl">Avisos e registros</h2>
+        </div>
+        <div class="stack-list">
+          {% for announcement in announcements %}
+            <article class="stack-item">
+              <div class="space-y-2">
+                <p class="section-kicker">{{ announcement.get_category_display }}</p>
+                <h3 class="text-xl">{{ announcement.title }}</h3>
+                <p class="text-sm leading-7 text-zinc-400">{{ announcement.summary }}</p>
+              </div>
+              <a class="btn-secondary" href="{{ announcement.get_absolute_url }}">Abrir</a>
+            </article>
+          {% empty %}
+            <div class="empty-state">Não há publicações recentes vinculadas a este laboratório.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </section>
+{% endblock %}

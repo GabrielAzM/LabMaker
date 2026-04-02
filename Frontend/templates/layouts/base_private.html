@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Área autenticada do Ecossistema-LabMaker."
+    />
+    <title>{% block title %}{{ platform_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'build/main.css' %}" />
+    <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+    <script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+    <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+    <script src="{% static 'js/app.js' %}" defer></script>
+  </head>
+  <body class="private-shell" x-data="cascaPrivada">
+    {% include "partials/private/sidebar.html" %}
+
+    <div class="relative flex min-h-screen flex-col">
+      {% include "partials/navbar_private.html" %}
+      <main class="flex-1 px-4 pb-12 pt-6 sm:px-6 lg:px-10">
+        <div class="mx-auto w-full max-w-6xl space-y-8">
+          {% include "partials/alerts.html" %}
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

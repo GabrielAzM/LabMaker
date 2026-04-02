@@ -1,0 +1,164 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}{{ project.title }} | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% url 'projects:lista' as projetos_url %}
+  {% include "partials/breadcrumbs.html" with crumb_parent_label="Projetos" crumb_parent_url=projetos_url crumb_current=project.title %}
+
+  <section class="space-y-8">
+    <header class="surface-panel p-8 sm:p-10">
+      <div class="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+        <div class="space-y-4">
+          <p class="section-kicker">{{ project.lab.name }}</p>
+          <h1 class="section-title">{{ project.title }}</h1>
+          <p class="section-copy">{{ project.summary }}</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">{{ project.get_status_display }}</span>
+            <span class="pill">Coordenação: {{ project.coordinator.full_name }}</span>
+            <span class="pill">{{ project.active_member_count }} membro(s) ativo(s)</span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-md space-y-4">
+          {% if membership %}
+            <div class="detail-item">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Seu vínculo</p>
+              <p class="mt-2 text-sm text-zinc-200">{{ membership.role_title }} • {{ membership.get_status_display }}</p>
+            </div>
+          {% elif application %}
+            <div class="detail-item">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Sua candidatura</p>
+              <p class="mt-2 text-sm text-zinc-200">{{ application.get_status_display }}</p>
+              {% if application.review_notes %}
+                <p class="mt-2 text-sm leading-7 text-zinc-400">{{ application.review_notes }}</p>
+              {% endif %}
+            </div>
+          {% elif project.status == "aberto" and request.user.is_approved %}
+            <div class="form-block !p-5">
+              <p class="section-kicker">Candidatura</p>
+              <h2 class="mt-3 text-xl">Enviar interesse</h2>
+              <form method="post" action="{% url 'projects:candidatar' project.slug %}">
+                {% csrf_token %}
+                {% include "partials/form_fields.html" with form=application_form %}
+                <button type="submit" class="btn-primary">Enviar candidatura</button>
+              </form>
+            </div>
+          {% elif not request.user.is_approved %}
+            <div class="empty-state">Seu cadastro precisa ser aprovado antes da participação em projetos.</div>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Descrição</p>
+          <h2 class="text-2xl">Escopo do projeto</h2>
+        </div>
+        <div class="content-prose">
+          <p>{{ project.description|linebreaksbr }}</p>
+        </div>
+
+        {% if project.communication_guidelines %}
+          <div class="mt-8">
+            <p class="section-kicker">Orientações</p>
+            <div class="content-prose mt-4">
+              <p>{{ project.communication_guidelines|linebreaksbr }}</p>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Equipe</p>
+          <h2 class="text-2xl">Membros vinculados</h2>
+        </div>
+        <div class="space-y-4">
+          {% for item in memberships %}
+            <article class="stack-item-compact">
+              <h3 class="text-base">{{ item.user.full_name }}</h3>
+              <p class="mt-1 text-sm text-zinc-400">{{ item.user.email }}</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="pill">{{ item.role_title }}</span>
+                <span class="pill">{{ item.get_status_display }}</span>
+              </div>
+            </article>
+          {% empty %}
+            <div class="empty-state">Ainda não há membros vinculados a este projeto.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    {% if can_manage %}
+      <section class="surface-panel p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="section-kicker">Coordenação</p>
+          <h2 class="text-2xl">Candidaturas recebidas</h2>
+        </div>
+        <div class="space-y-5">
+          {% for item in applications %}
+            <article class="surface-card p-5">
+              <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
+                <div class="space-y-3">
+                  <h3 class="text-xl">{{ item.applicant.full_name }}</h3>
+                  <p class="text-sm text-zinc-400">{{ item.applicant.email }}</p>
+                  <span class="pill">{{ item.get_status_display }}</span>
+                  <p class="text-sm leading-7 text-zinc-300">{{ item.motivation }}</p>
+                </div>
+
+                <form method="post" action="{% url 'projects:avaliar-candidatura' item.pk %}">
+                  {% csrf_token %}
+                  <div class="space-y-2">
+                    <label for="notes_{{ item.pk }}">Observações</label>
+                    <textarea id="notes_{{ item.pk }}" name="notes" rows="4">{{ item.review_notes }}</textarea>
+                  </div>
+                  <div class="flex flex-col gap-3 pt-4">
+                    <button type="submit" name="action" value="approve" class="btn-primary w-full">Aprovar</button>
+                    <button type="submit" name="action" value="reject" class="btn-secondary w-full">Rejeitar</button>
+                  </div>
+                </form>
+              </div>
+            </article>
+          {% empty %}
+            <div class="empty-state">Nenhuma candidatura foi recebida para este projeto.</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="surface-panel p-6 sm:p-8">
+      <div class="mb-6">
+        <p class="section-kicker">Mural interno</p>
+        <h2 class="text-2xl">Atualizações e registros</h2>
+      </div>
+
+      {% if can_manage or membership and membership.status == "ativo" %}
+        <div class="form-block !mb-6 !p-5">
+          <form method="post" action="{% url 'projects:mensagem' project.slug %}">
+            {% csrf_token %}
+            {% include "partials/form_fields.html" with form=message_form %}
+            <button type="submit" class="btn-primary">Publicar atualização</button>
+          </form>
+        </div>
+      {% endif %}
+
+      <div class="space-y-4">
+        {% for message in project_messages %}
+          <article class="surface-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-base">{{ message.author.full_name }}</h3>
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">{{ message.created_at|date:"d/m/Y H:i" }}</span>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-zinc-300">{{ message.body|linebreaksbr }}</p>
+          </article>
+        {% empty %}
+          <div class="empty-state">Ainda não há mensagens publicadas neste mural.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+{% endblock %}
