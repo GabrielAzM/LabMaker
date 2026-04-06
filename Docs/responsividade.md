@@ -1,29 +1,26 @@
 # Responsividade
 
-## Princípios
+## Principios
 
-O front foi pensado para funcionar bem de celular pequeno a desktop largo sem depender de adaptações improvisadas por página. A prioridade é manter leitura, alinhamento e navegação estáveis.
+O sistema continua responsivo por padrao, agora com mais peso visual na home e no Espaco Aberto sem perder leitura em telas pequenas.
 
-## Estratégias usadas
+## Estrategias usadas
 
-- `container-shell` controla largura máxima e respiro lateral.
-- Grids principais colapsam para uma coluna em telas menores.
-- Navegação pública vira menu colapsável.
-- Navegação privada usa sidebar fixa em desktop e drawer em mobile.
-- Blocos densos foram transformados em listas e cards empilháveis sempre que isso melhora o uso em telas pequenas.
+- `open-stat-grid` distribui metricas em uma, duas ou quatro colunas conforme largura.
+- Cards de laboratorio e conteudo continuam empilhando verticalmente em mobile.
+- Navbar publica segue colapsavel.
+- Sidebar privada continua drawer em mobile e fixa em desktop.
+- CRUDs internos usam formularios em coluna unica e acoes empilhadas quando necessario.
 
 ## Garantias adotadas
 
-- `main` usa `overflow-x-clip` para evitar vazamento visual.
-- Não há tabelas largas na navegação principal do sistema.
-- Formulários usam largura total e espaçamento constante.
-- Botões mantêm empilhamento vertical quando o espaço horizontal diminui.
-- Breadcrumbs aceitam quebra natural por linha.
+- A home evita tabelas largas.
+- As listagens de laboratorios e conteudos usam cards em vez de grades rigidas.
+- Confirmacoes de exclusao e formularios mantem largura segura em celular.
+- O Espaco Aberto nao depende de hover para leitura principal.
 
-## Checklist para futuras mudanças
+## Checklist para futuras mudancas
 
-- Verificar a tela em largura pequena antes de consolidar o layout.
-- Testar header e sidebar em transição mobile/desktop.
-- Evitar inserir conteúdo em linha única quando houver chance de textos longos.
-- Preferir listas empilhadas a grades rígidas em dados operacionais.
-- Revisar overflow horizontal depois de qualquer componente novo.
+- Testar home, Espaco Aberto e CRUDs em largura pequena antes de fechar a entrega.
+- Revisar se novos cards mantem hierarquia de texto em uma coluna.
+- Garantir que CTA principal continue visivel na primeira dobra mobile.

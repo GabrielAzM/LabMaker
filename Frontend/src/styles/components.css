@@ -12,16 +12,16 @@
   }
 
   .topbar-blur {
-    @apply border-b border-white/6 bg-ink-950/85 backdrop-blur-xl;
+    @apply border-b border-white/8 bg-black/88 backdrop-blur-xl;
   }
 
   .surface-panel {
-    @apply rounded-[var(--radius-panel)] border border-white/6 bg-zinc-950/72 backdrop-blur-xl;
+    @apply rounded-[var(--radius-panel)] border border-white/8 bg-black/72 backdrop-blur-xl;
     box-shadow: var(--shadow-panel);
   }
 
   .surface-card {
-    @apply rounded-[var(--radius-card)] border border-white/6 bg-white/[0.03];
+    @apply rounded-[var(--radius-card)] border border-white/8 bg-white/[0.04];
   }
 
   .surface-muted {
@@ -68,6 +68,26 @@
 
   .pill {
     @apply inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300;
+  }
+
+  .spotlight-panel {
+    @apply rounded-[var(--radius-panel)] border border-brand-300/20 backdrop-blur-xl;
+    background:
+      radial-gradient(circle at top right, rgba(248, 212, 71, 0.16), transparent 22rem),
+      linear-gradient(180deg, rgba(9, 11, 15, 0.98), rgba(6, 7, 10, 0.96));
+    box-shadow: var(--shadow-panel);
+  }
+
+  .open-stat-grid {
+    @apply grid gap-4 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .stat-card {
+    @apply rounded-[var(--radius-card)] border border-white/8 bg-white/[0.04] p-5;
+  }
+
+  .showcase-card {
+    @apply rounded-[var(--radius-card)] border border-brand-300/14 bg-white/[0.02] p-5;
   }
 
   .eyebrow-divider {

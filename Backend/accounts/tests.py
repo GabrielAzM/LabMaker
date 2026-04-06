@@ -27,34 +27,34 @@ class TestesFluxoDeAprovacao(TestCase):
             description="Descrição",
             location="DF",
         )
-        self.coordinator = User.objects.create_user(
-            username="coord",
+        self.teacher = User.objects.create_user(
+            username="professor",
             password="senha-forte-123",
-            email="coord@example.com",
-            full_name="Coordenação A",
+            email="professor@example.com",
+            full_name="Professor A",
             approval_status=ApprovalStatus.APPROVED,
         )
         RoleAssignment.objects.create(
-            user=self.coordinator,
-            role=PlatformRole.LAB_COORDINATOR,
+            user=self.teacher,
+            role=PlatformRole.TEACHER,
             lab=self.lab_a,
         )
 
-    def test_coordinator_approves_request_in_scope(self):
-        participant = User.objects.create_user(
-            username="participante",
+    def test_teacher_approves_request_in_scope(self):
+        student = User.objects.create_user(
+            username="aluno",
             password="senha-forte-123",
-            email="part@example.com",
-            full_name="Participante",
+            email="aluno@example.com",
+            full_name="Aluno",
         )
         approval_request = ApprovalRequest.objects.create(
-            user=participant,
-            requested_role=PlatformRole.PARTICIPANT,
+            user=student,
+            requested_role=PlatformRole.STUDENT,
             requested_lab=self.lab_a,
             motivation="Quero participar do laboratório.",
         )
 
-        self.client.force_login(self.coordinator)
+        self.client.force_login(self.teacher)
         response = self.client.post(
             reverse("accounts:processar-aprovacao", args=[approval_request.pk]),
             {"action": "approve", "notes": "Acesso liberado."},
@@ -62,32 +62,32 @@ class TestesFluxoDeAprovacao(TestCase):
 
         self.assertRedirects(response, reverse("accounts:fila-aprovacoes"))
         approval_request.refresh_from_db()
-        participant.refresh_from_db()
+        student.refresh_from_db()
         self.assertEqual(approval_request.status, ApprovalStatus.APPROVED)
-        self.assertEqual(participant.approval_status, ApprovalStatus.APPROVED)
+        self.assertEqual(student.approval_status, ApprovalStatus.APPROVED)
         self.assertTrue(
             RoleAssignment.objects.filter(
-                user=participant,
-                role=PlatformRole.PARTICIPANT,
+                user=student,
+                role=PlatformRole.STUDENT,
                 lab=self.lab_a,
             ).exists()
         )
 
-    def test_coordinator_cannot_approve_other_lab_request(self):
-        participant = User.objects.create_user(
+    def test_teacher_cannot_approve_other_lab_request(self):
+        student = User.objects.create_user(
             username="outro",
             password="senha-forte-123",
             email="outro@example.com",
-            full_name="Participante B",
+            full_name="Aluno B",
         )
         approval_request = ApprovalRequest.objects.create(
-            user=participant,
-            requested_role=PlatformRole.PARTICIPANT,
+            user=student,
+            requested_role=PlatformRole.STUDENT,
             requested_lab=self.lab_b,
             motivation="Quero participar de outro laboratório.",
         )
 
-        self.client.force_login(self.coordinator)
+        self.client.force_login(self.teacher)
         self.client.post(
             reverse("accounts:processar-aprovacao", args=[approval_request.pk]),
             {"action": "approve", "notes": "Tentativa fora do escopo."},

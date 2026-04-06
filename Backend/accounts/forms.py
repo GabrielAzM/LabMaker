@@ -13,6 +13,15 @@ class FormularioCadastro(UserCreationForm):
 
     full_name = forms.CharField(label="Nome completo", max_length=150)
     email = forms.EmailField(label="E-mail")
+    requested_role = forms.ChoiceField(
+        label="Perfil solicitado",
+        choices=[
+            (PlatformRole.STUDENT, PlatformRole.STUDENT.label),
+            (PlatformRole.TEACHER, PlatformRole.TEACHER.label),
+        ],
+        initial=PlatformRole.STUDENT,
+        help_text="Perfis de administrador são criados internamente.",
+    )
     requested_lab = forms.ModelChoiceField(
         label="Laboratório de interesse",
         queryset=Lab.objects.filter(is_active=True),
@@ -34,6 +43,7 @@ class FormularioCadastro(UserCreationForm):
             "username",
             "full_name",
             "email",
+            "requested_role",
             "requested_lab",
             "motivation",
             "password1",
@@ -51,7 +61,7 @@ class FormularioCadastro(UserCreationForm):
             user.save()
             ApprovalRequest.objects.create(
                 user=user,
-                requested_role=PlatformRole.PARTICIPANT,
+                requested_role=self.cleaned_data["requested_role"],
                 requested_lab=self.cleaned_data.get("requested_lab"),
                 motivation=self.cleaned_data["motivation"],
             )

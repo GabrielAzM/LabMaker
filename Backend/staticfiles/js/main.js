@@ -1,9 +1,16 @@
-const navToggle = document.querySelector(".nav-toggle");
-const mainNav = document.querySelector(".main-nav");
+// Interações mínimas do layout: menu móvel e fechamento de avisos.
+const botaoNavegacao = document.querySelector(".nav-toggle");
+const navegacaoPrincipal = document.querySelector(".main-nav");
 
-if (navToggle && mainNav) {
-  navToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("is-open");
+if (botaoNavegacao && navegacaoPrincipal) {
+  botaoNavegacao.addEventListener("click", () => {
+    navegacaoPrincipal.classList.toggle("is-open");
+  });
+
+  navegacaoPrincipal.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navegacaoPrincipal.classList.remove("is-open");
+    });
   });
 }
 

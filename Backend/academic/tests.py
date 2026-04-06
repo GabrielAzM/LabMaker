@@ -23,31 +23,31 @@ class TestesFluxoAcademico(TestCase):
             description="Descrição",
             location="DF",
         )
-        self.coordinator = User.objects.create_user(
-            username="coord",
+        self.teacher = User.objects.create_user(
+            username="professor",
             password="senha-forte-123",
-            email="coord@example.com",
-            full_name="Coordenação",
+            email="professor@example.com",
+            full_name="Professor",
             approval_status=ApprovalStatus.APPROVED,
         )
         RoleAssignment.objects.create(
-            user=self.coordinator,
-            role=PlatformRole.LAB_COORDINATOR,
+            user=self.teacher,
+            role=PlatformRole.TEACHER,
             lab=self.lab,
         )
-        self.participant = User.objects.create_user(
-            username="participante",
+        self.student = User.objects.create_user(
+            username="aluno",
             password="senha-forte-123",
-            email="participante@example.com",
-            full_name="Participante",
+            email="aluno@example.com",
+            full_name="Aluno",
         )
         self.approval_request = ApprovalRequest.objects.create(
-            user=self.participant,
-            requested_role=PlatformRole.PARTICIPANT,
+            user=self.student,
+            requested_role=PlatformRole.STUDENT,
             requested_lab=self.lab,
             motivation="Participar da oficina.",
         )
-        self.approval_request.approve(self.coordinator)
+        self.approval_request.approve(self.teacher)
         self.track = Track.objects.create(
             lab=self.lab,
             title="Trilha Inicial",
@@ -89,14 +89,14 @@ class TestesFluxoAcademico(TestCase):
         )
 
     def test_full_flow_from_enrollment_to_certificate(self):
-        self.client.force_login(self.participant)
+        self.client.force_login(self.student)
         response = self.client.post(reverse("academic:inscrever", args=[self.class_group.pk]))
         self.assertRedirects(response, reverse("academic:minhas-inscricoes"))
 
-        enrollment = Enrollment.objects.get(user=self.participant, class_group=self.class_group)
+        enrollment = Enrollment.objects.get(user=self.student, class_group=self.class_group)
         self.assertEqual(enrollment.status, EnrollmentStatus.CONFIRMED)
 
-        self.client.force_login(self.coordinator)
+        self.client.force_login(self.teacher)
         self.client.post(
             reverse("academic:presenca", args=[self.class_group.pk]),
             {
@@ -106,7 +106,7 @@ class TestesFluxoAcademico(TestCase):
             },
         )
 
-        self.client.force_login(self.participant)
+        self.client.force_login(self.student)
         response = self.client.get(
             reverse("academic:baixar-certificado", args=[enrollment.pk])
         )

@@ -1,0 +1,140 @@
+{% extends "layouts/base_public.html" %}
+
+{% block title %}{{ lab.name }} | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  <section class="pb-14 pt-12 sm:pt-16 lg:pb-18">
+    <div class="container-shell space-y-8">
+      <header class="spotlight-panel p-8 sm:p-10">
+        <p class="section-kicker">{{ lab.region }}</p>
+        <h1 class="mt-3 section-title">{{ lab.name }}</h1>
+        <p class="section-copy mt-4">{{ lab.summary }}</p>
+        <div class="detail-grid mt-8">
+          <div class="detail-item">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Localização</p>
+            <p class="mt-2 text-sm text-zinc-200">{{ lab.location }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Contato</p>
+            <p class="mt-2 text-sm text-zinc-200">
+              {% if lab.contact_email %}
+                {{ lab.contact_email }}
+              {% else %}
+                Canal institucional em atualização
+              {% endif %}
+            </p>
+          </div>
+          <div class="detail-item">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Formações</p>
+            <p class="mt-2 text-sm text-zinc-200">{{ formation_count }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Conteúdos publicados</p>
+            <p class="mt-2 text-sm text-zinc-200">{{ content_count }}</p>
+          </div>
+        </div>
+        <div class="content-prose mt-8">
+          <p>{{ lab.description }}</p>
+        </div>
+      </header>
+
+      <div class="grid gap-6 xl:grid-cols-2">
+        <section class="surface-panel p-6 sm:p-8">
+          <div class="mb-6">
+            <p class="section-kicker">Divulgação</p>
+            <h2 class="text-2xl">Conteúdos vinculados</h2>
+          </div>
+          <div class="stack-list">
+            {% for announcement in contents %}
+              <article class="stack-item">
+                <div class="space-y-2">
+                  <p class="section-kicker">{{ announcement.get_category_display }}</p>
+                  <h3 class="text-xl">{{ announcement.title }}</h3>
+                  <p class="text-sm leading-7 text-zinc-400">{{ announcement.summary }}</p>
+                </div>
+                <a class="btn-secondary" href="{{ announcement.get_absolute_url }}">Abrir</a>
+              </article>
+            {% empty %}
+              <div class="empty-state">Nenhum conteúdo público foi associado a este laboratório.</div>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="surface-panel p-6 sm:p-8">
+          <div class="mb-6">
+            <p class="section-kicker">Ambiente logado</p>
+            <h2 class="text-2xl">O que continua internamente</h2>
+          </div>
+          <div class="space-y-4">
+            <article class="stack-item-compact">
+              <h3 class="text-base">Formações publicadas</h3>
+              <p class="mt-2 text-sm text-zinc-400">{{ formation_count }} formação(ões) vinculada(s) a esta unidade.</p>
+            </article>
+            <article class="stack-item-compact">
+              <h3 class="text-base">Turmas em andamento</h3>
+              <p class="mt-2 text-sm text-zinc-400">{{ class_group_count }} turma(s) registradas para a operação interna.</p>
+            </article>
+            <article class="stack-item-compact">
+              <h3 class="text-base">Projetos públicos</h3>
+              <p class="mt-2 text-sm text-zinc-400">{{ project_count }} iniciativa(s) de projeto com visibilidade externa.</p>
+            </article>
+            <div class="rounded-[var(--radius-card)] border border-brand-300/20 bg-brand-300/[0.08] p-5">
+              <p class="text-sm leading-7 text-zinc-200">
+                Cursos, turmas e conteúdo interno continuam concentrados na área autenticada, preservando o Espaço Aberto como camada de divulgação.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {% if formations or open_classes or public_projects %}
+        <section class="grid gap-6 xl:grid-cols-3">
+          <article class="surface-panel p-6">
+            <p class="section-kicker">Formações</p>
+            <h2 class="mt-2 text-2xl">Temas ativos</h2>
+            <div class="mt-5 space-y-4">
+              {% for formation in formations %}
+                <article class="stack-item-compact">
+                  <h3 class="text-base">{{ formation.title }}</h3>
+                  <p class="mt-2 text-sm text-zinc-400">{{ formation.summary }}</p>
+                </article>
+              {% empty %}
+                <div class="empty-state">Sem formações em destaque.</div>
+              {% endfor %}
+            </div>
+          </article>
+
+          <article class="surface-panel p-6">
+            <p class="section-kicker">Turmas</p>
+            <h2 class="mt-2 text-2xl">Próximas ofertas</h2>
+            <div class="mt-5 space-y-4">
+              {% for class_group in open_classes %}
+                <article class="stack-item-compact">
+                  <h3 class="text-base">{{ class_group.cohort_name }}</h3>
+                  <p class="mt-2 text-sm text-zinc-400">{{ class_group.starts_at|date:"d/m/Y H:i" }}</p>
+                </article>
+              {% empty %}
+                <div class="empty-state">Sem turmas abertas para divulgação neste momento.</div>
+              {% endfor %}
+            </div>
+          </article>
+
+          <article class="surface-panel p-6">
+            <p class="section-kicker">Projetos</p>
+            <h2 class="mt-2 text-2xl">Frentes públicas</h2>
+            <div class="mt-5 space-y-4">
+              {% for project in public_projects %}
+                <article class="stack-item-compact">
+                  <h3 class="text-base">{{ project.title }}</h3>
+                  <p class="mt-2 text-sm text-zinc-400">{{ project.summary }}</p>
+                </article>
+              {% empty %}
+                <div class="empty-state">Sem projetos públicos vinculados a esta unidade.</div>
+              {% endfor %}
+            </div>
+          </article>
+        </section>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,39 +1,46 @@
 # Regras de Visibilidade
 
-## Área pública
+## Camada publica
 
-As páginas públicas existem para apresentação institucional e entrada no sistema.
+A camada publica existe para divulgacao, descoberta e orientacao de entrada.
 
-- `Início`
+- `Inicio`
+- `Espaco Aberto`
+- `Laboratorios`
+- `Conteudos publicos`
 - `Sobre`
 - `Contato`
 - `Entrar`
 - `Solicitar acesso`
 
-Na área pública não aparecem atalhos para módulos internos, listagens operacionais ou blocos administrativos.
+## Camada autenticada
 
-## Área autenticada
-
-Depois do login, o fluxo principal passa para o shell privado.
+A area logada existe para operacao, formacao e controle interno.
 
 - `Painel`
-- `Laboratórios`
-- `Acadêmico`
+- `Academico`
 - `Projetos`
-- `Publicações`
 - `Perfil`
-- `Documentação`
+- `Aprovacoes`
+- `Documentacao`
 
-## Regras condicionais
+## Gestao condicionada por perfil
 
-- O link de aprovações só aparece para quem pode revisar acessos.
-- A home pública não mostra módulos internos para visitantes.
-- Quando uma pessoa autenticada visita a frente pública, o topo oferece retorno ao painel sem transformar a home em dashboard.
-- A fila de aprovações, publicações internas completas e centro de documentação exigem autenticação.
+- `admin`: acesso global ao sistema e CRUD completo de laboratorios e conteudos publicos.
+- `professor`: acesso de gestao dentro do escopo do laboratorio, incluindo conteudos publicos e edicao do proprio laboratorio.
+- `aluno`: acesso a consumo e uso da area interna, sem permissao de gestao.
 
-## Regra de manutenção
+## Regras do Espaco Aberto
 
-Qualquer novo módulo deve responder a duas perguntas antes de entrar na navegação:
+- Laboratorios e conteudos produzidos ficam sempre em camada publica.
+- Formacoes, turmas, presenca, mural interno e operacao academica continuam logados.
+- A home pode resumir a camada publica, mas nao deve virar painel administrativo.
+- CRUDs do Espaco Aberto existem apenas na area autenticada e por permissao.
 
-1. Ele pertence ao fluxo público ou ao privado?
-2. Ele deve aparecer para todo usuário autenticado ou apenas para perfis com permissão específica?
+## Regra de manutencao
+
+Antes de adicionar qualquer novo modulo, responder:
+
+1. Ele pertence ao `Espaco Aberto` ou a `area autenticada`?
+2. Ele e somente leitura publica ou precisa de CRUD autenticado?
+3. O acesso e de `admin`, `professor` ou `aluno`?

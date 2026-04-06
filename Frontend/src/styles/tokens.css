@@ -3,17 +3,17 @@
   --font-display: "Bahnschrift", "Arial Narrow", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
   --color-ink-975: #08090c;
-  --color-ink-950: #0d0f14;
-  --color-ink-925: #13161d;
-  --color-surface-900: #171b23;
-  --color-surface-850: #1b2029;
-  --color-surface-800: #232a35;
-  --color-brand-50: #fff8dd;
-  --color-brand-100: #fff0b4;
-  --color-brand-300: #f9d24e;
-  --color-brand-400: #f3c537;
-  --color-brand-500: #ddaa10;
-  --color-brand-950: #221805;
+  --color-ink-950: #0a0b0f;
+  --color-ink-925: #111319;
+  --color-surface-900: #141820;
+  --color-surface-850: #1a1f28;
+  --color-surface-800: #242b35;
+  --color-brand-50: #fff9df;
+  --color-brand-100: #fff0bf;
+  --color-brand-300: #f8d447;
+  --color-brand-400: #f3c62f;
+  --color-brand-500: #dea80a;
+  --color-brand-950: #231802;
 }
 
 :root {

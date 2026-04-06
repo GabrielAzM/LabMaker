@@ -2,30 +2,38 @@
 
 ## Layouts
 
-- `layouts/base_public.html`: carrega assets locais, navbar pública, alertas e footer.
-- `layouts/base_private.html`: organiza sidebar, topbar, alertas e miolo da área autenticada.
+- `layouts/base_public.html`: casca da home, do Espaco Aberto e das paginas abertas.
+- `layouts/base_private.html`: casca da area interna.
 
 ## Partials principais
 
-- `partials/navbar_public.html`: navegação de visitante e retorno rápido ao painel quando a pessoa já está autenticada.
-- `partials/navbar_private.html`: barra superior da área interna.
-- `partials/private/sidebar.html`: navegação lateral principal dos módulos internos.
-- `partials/footer.html`: rodapé institucional.
-- `partials/alerts.html`: mensagens do Django com fechamento local.
-- `partials/hero.html`: hero reutilizável para páginas públicas.
-- `partials/cta_section.html`: bloco de chamada final para páginas públicas.
-- `partials/breadcrumbs.html`: trilha de navegação interna.
-- `partials/form_fields.html`: renderização consistente de formulários Django.
+- `partials/navbar_public.html`: navegacao publica com link para `Espaco Aberto`.
+- `partials/navbar_private.html`: barra superior da area interna com atalho para a camada aberta.
+- `partials/private/sidebar.html`: navegacao lateral com separacao entre operacao interna e gestao do Espaco Aberto.
+- `partials/hero.html`: hero reutilizado na home.
+- `partials/cta_section.html`: CTA final das paginas publicas.
+- `partials/form_fields.html`: renderizacao uniforme dos formularios Django.
 
-## Partials do painel
+## Templates compartilhados de gestao
 
-- `partials/private/dashboard/activities.html`: próximas atividades e vínculos pessoais.
-- `partials/private/dashboard/publications.html`: resumo de publicações recentes.
-- `partials/private/dashboard/coordination.html`: fila resumida de aprovações.
+- `pages/private/management/form.html`: formulario generico para criacao e edicao.
+- `pages/private/management/confirm_delete.html`: confirmacao generica de remocao.
 
-## Critérios para criar novos partials
+## Templates de CRUD ativos
 
-- Criar partial quando a marcação aparecer em mais de uma página.
-- Preferir partial quando houver lógica visual compartilhada.
-- Evitar partial para trechos muito específicos de uma única tela.
-- Adicionar comentário curto quando o componente tiver papel estrutural importante.
+- `pages/private/labs/management_list.html`: listagem interna de laboratorios.
+- `pages/private/portal/management_list.html`: listagem interna de conteudos publicos.
+
+## Templates publicos novos
+
+- `pages/public/open_space/index.html`: hub do Espaco Aberto.
+- `pages/public/open_space/lab_list.html`: catalogo publico de laboratorios.
+- `pages/public/open_space/lab_detail.html`: detalhe publico de laboratorio.
+- `pages/public/open_space/content_list.html`: listagem publica de conteudos.
+- `pages/public/open_space/content_detail.html`: detalhe publico de conteudo.
+
+## Regra de manutencao
+
+- Se um CRUD novo seguir o mesmo padrao visual, reaproveitar `pages/private/management/`.
+- Se um bloco visual for compartilhado entre home e Espaco Aberto, promover para partial antes de duplicar.
+- Toda alteracao em partial ou layout deve ser registrada em `Docs`.

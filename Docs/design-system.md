@@ -1,42 +1,61 @@
 # Design System
 
-## Direção visual
+## Direcao visual
 
-O sistema segue uma linha institucional, sóbria e contemporânea. O amarelo existe como acento; o protagonismo visual vem do contraste entre fundo escuro, superfícies controladas e tipografia ampla.
+O sistema passa a trabalhar com predominancia de preto, branco e cinza, usando o amarelo como acento principal de navegacao, destaque e CTA.
+
+- Fundo base: preto profundo e superficies escuras.
+- Contraste: branco e cinza claro para leitura e hierarquia.
+- Acento: amarelo mais presente em botoes, bordas, metricas e paineis de destaque.
+- Prioridade visual: a home e o Espaco Aberto devem comunicar divulgacao antes de operacao interna.
 
 ## Tokens principais
 
-Os tokens ficam em `Frontend/src/styles/tokens.css`.
+Os tokens continuam centralizados em `Frontend/src/styles/tokens.css`.
 
-- Fundo principal: `ink-975` e `ink-950`.
-- Superfícies: variações em `surface-900`, `surface-850` e `surface-800`.
-- Destaque: `brand-300`, `brand-400` e `brand-500`.
-- Texto principal: branco e zinco claro.
-
-## Tipografia
-
-- Fonte base: pilha local derivada de `Segoe UI Variable`.
-- Fonte de destaque: pilha local iniciada por `Bahnschrift`.
-- Títulos trabalham com tracking mais fechado e escala maior.
-- Textos corridos usam largura controlada para preservar leitura.
+- Fundo principal: `ink-975`, `ink-950` e `ink-925`.
+- Superficies: `surface-900`, `surface-850` e `surface-800`.
+- Marca: `brand-300`, `brand-400` e `brand-500`.
+- Texto: branco, zinco claro e cinza medio para secundaria.
 
 ## Componentes-base
 
-- `surface-panel`: bloco principal para seções e páginas.
-- `surface-card`: bloco secundário para itens menores.
-- `btn-primary`: ação principal com amarelo.
-- `btn-secondary`: ação neutra.
-- `btn-ghost`: ação discreta.
-- `pill`: metadados curtos e estados.
+- `surface-panel`: painel principal escuro, agora com contraste mais forte.
+- `spotlight-panel`: painel de destaque para hero, home e vitrines publicas.
+- `stat-card`: card de metrica para home e Espaco Aberto.
+- `showcase-card`: card de divulgacao para labs e conteudos.
+- `btn-primary`: CTA amarelo dominante.
+- `btn-secondary`: acao neutra em branco/cinza.
+- `pill`: metadados e estados curtos.
 
-## Uso de ícones
+## Estrategia visual por camada
 
-- Todos os ícones vêm de Lucide carregado localmente.
-- O atributo `data-lucide` é usado nos templates.
-- A atualização dos ícones acontece no carregamento inicial e após swaps do HTMX.
+### Home publica
 
-## Interação e movimento
+- Foco em divulgacao institucional.
+- Mostrar contagem de labs, conteudos, formacoes e projetos.
+- Priorizar links para `Espaco Aberto`, `laboratorios` e `conteudos`.
 
-- Alpine.js cuida apenas de estados simples de navegação.
-- HTMX entra somente em trocas parciais úteis, como as abas do painel.
-- O sistema evita animação excessiva, glow artificial e ornamentos desnecessários.
+### Espaco Aberto
+
+- Manter leitura editorial, vitrine e descoberta.
+- Mostrar labs e conteudos produzidos sem depender de login.
+- Evitar linguagem de painel ou operacao interna.
+
+### Area autenticada
+
+- Manter linguagem mais funcional.
+- Concentrar formacao, projetos, aprovacoes e gestao.
+- Exibir gestao do Espaco Aberto apenas para `admin` e `professor`.
+
+## Tipografia e icones
+
+- Fonte base continua local, derivada de `Segoe UI Variable`.
+- Titulo continua com pilha iniciada em `Bahnschrift`.
+- Icônes seguem locais via Lucide.
+
+## Regra de manutencao
+
+- Mudancas visuais globais devem continuar passando por `tokens.css`, `base.css` e `components.css`.
+- Novas telas publicas devem reforcar o contraste preto/amarelo sem descaracterizar leitura.
+- Sempre que um componente novo for introduzido na home ou no Espaco Aberto, ele deve ser documentado em `Docs`.

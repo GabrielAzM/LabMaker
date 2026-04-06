@@ -10,10 +10,9 @@ from django.utils import timezone
 class PlatformRole(models.TextChoices):
     """Papéis fixos definidos pela regra de negócio da plataforma."""
 
-    PARTICIPANT = "participante", "Participante"
-    INSTRUCTOR = "instrutor", "Instrutor"
-    LAB_COORDINATOR = "coordenador_lab", "Coordenador do laboratório"
-    PLATFORM_ADMIN = "admin_plataforma", "Administrador da plataforma"
+    ADMIN = "admin", "Administrador"
+    TEACHER = "professor", "Professor"
+    STUDENT = "aluno", "Aluno"
 
 
 class ApprovalStatus(models.TextChoices):
@@ -75,8 +74,8 @@ class User(AbstractUser):
             return True
 
         assignments = self.role_assignments.filter(role=role)
-        if role != PlatformRole.PLATFORM_ADMIN and self.role_assignments.filter(
-            role=PlatformRole.PLATFORM_ADMIN,
+        if role != PlatformRole.ADMIN and self.role_assignments.filter(
+            role=PlatformRole.ADMIN,
             lab__isnull=True,
         ).exists():
             return True
@@ -88,35 +87,44 @@ class User(AbstractUser):
     def can_review_approvals(self, lab=None):
         """Indica se a pessoa pode revisar solicitações de acesso."""
 
-        return self.has_role(PlatformRole.PLATFORM_ADMIN) or self.has_role(
-            PlatformRole.LAB_COORDINATOR,
+        return self.has_role(PlatformRole.ADMIN) or self.has_role(
+            PlatformRole.TEACHER,
             lab=lab,
         )
 
     def can_manage_academic(self, lab=None):
         """Agrupa a regra de permissão do núcleo acadêmico em um único ponto."""
 
-        return self.has_role(PlatformRole.PLATFORM_ADMIN) or self.has_role(
-            PlatformRole.LAB_COORDINATOR,
+        return self.has_role(PlatformRole.ADMIN) or self.has_role(
+            PlatformRole.TEACHER,
             lab=lab,
-        ) or self.has_role(PlatformRole.INSTRUCTOR, lab=lab)
+        )
 
     def can_manage_projects(self, lab=None):
         """Hoje o módulo de projetos segue o mesmo alcance do módulo acadêmico."""
 
         return self.can_manage_academic(lab=lab)
 
+    def can_manage_open_space(self, lab=None):
+        """Controla a edição do Espaço Aberto por escopo global ou por laboratório."""
+
+        return self.has_role(PlatformRole.ADMIN) or self.has_role(
+            PlatformRole.TEACHER,
+            lab=lab,
+        )
+
     def approval_requests_to_review(self):
         """Filtra solicitações pendentes respeitando o escopo do usuário atual."""
 
         pending = ApprovalRequest.objects.filter(status=ApprovalStatus.PENDING)
-        if self.has_role(PlatformRole.PLATFORM_ADMIN):
+        if self.has_role(PlatformRole.ADMIN):
             return pending
 
-        lab_ids = self.role_assignments.filter(
-            role=PlatformRole.LAB_COORDINATOR,
-            lab__isnull=False,
-        ).values_list("lab_id", flat=True)
+        teacher_assignments = self.role_assignments.filter(role=PlatformRole.TEACHER)
+        if teacher_assignments.filter(lab__isnull=True).exists():
+            return pending
+
+        lab_ids = teacher_assignments.filter(lab__isnull=False).values_list("lab_id", flat=True)
         return pending.filter(requested_lab_id__in=lab_ids)
 
 
@@ -132,7 +140,7 @@ class ApprovalRequest(models.Model):
         "papel solicitado",
         max_length=30,
         choices=PlatformRole.choices,
-        default=PlatformRole.PARTICIPANT,
+        default=PlatformRole.STUDENT,
     )
     requested_lab = models.ForeignKey(
         "labs.Lab",

@@ -30,17 +30,14 @@
       <a class="nav-link w-full justify-between{% if request.path == '/painel/' %} nav-link-active{% endif %}" href="{% url 'core:painel' %}">
         <span class="inline-flex items-center gap-3"><i data-lucide="layout-dashboard" class="h-4 w-4"></i><span>Painel</span></span>
       </a>
-      <a class="nav-link w-full justify-between{% if '/labs/' in request.path %} nav-link-active{% endif %}" href="{% url 'labs:lista' %}">
-        <span class="inline-flex items-center gap-3"><i data-lucide="building-2" class="h-4 w-4"></i><span>Laboratórios</span></span>
+      <a class="nav-link w-full justify-between{% if '/espaco-aberto/' in request.path or '/labs/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:espaco-aberto' %}">
+        <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="h-4 w-4"></i><span>Espaço Aberto</span></span>
       </a>
       <a class="nav-link w-full justify-between{% if '/academico/' in request.path %} nav-link-active{% endif %}" href="{% url 'academic:inicio' %}">
         <span class="inline-flex items-center gap-3"><i data-lucide="graduation-cap" class="h-4 w-4"></i><span>Acadêmico</span></span>
       </a>
       <a class="nav-link w-full justify-between{% if '/projetos/' in request.path %} nav-link-active{% endif %}" href="{% url 'projects:lista' %}">
         <span class="inline-flex items-center gap-3"><i data-lucide="folders" class="h-4 w-4"></i><span>Projetos</span></span>
-      </a>
-      <a class="nav-link w-full justify-between{% if '/noticias-e-editais/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:lista-publicacoes' %}">
-        <span class="inline-flex items-center gap-3"><i data-lucide="newspaper" class="h-4 w-4"></i><span>Publicações</span></span>
       </a>
       <a class="nav-link w-full justify-between{% if '/contas/perfil/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:perfil' %}">
         <span class="inline-flex items-center gap-3"><i data-lucide="user-round" class="h-4 w-4"></i><span>Perfil</span></span>
@@ -51,6 +48,14 @@
           {% if pending_approvals_count %}
             <span class="pill">{{ pending_approvals_count }}</span>
           {% endif %}
+        </a>
+      {% endif %}
+      {% if can_manage_open_space %}
+        <a class="nav-link w-full justify-between{% if '/labs/gestao/' in request.path %} nav-link-active{% endif %}" href="{% url 'labs:gestao-lista' %}">
+          <span class="inline-flex items-center gap-3"><i data-lucide="building-2" class="h-4 w-4"></i><span>Gestão de labs</span></span>
+        </a>
+        <a class="nav-link w-full justify-between{% if '/espaco-aberto/conteudos/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:gestao-conteudos' %}">
+          <span class="inline-flex items-center gap-3"><i data-lucide="newspaper" class="h-4 w-4"></i><span>Gestão de conteúdos</span></span>
         </a>
       {% endif %}
       <a class="nav-link w-full justify-between{% if '/painel/documentacao/' in request.path %} nav-link-active{% endif %}" href="{% url 'ops_docs:indice' %}">

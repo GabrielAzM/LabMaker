@@ -189,7 +189,7 @@ class Command(BaseCommand):
 
         username = os.getenv("LABMAKER_ADMIN_USERNAME", "admin")
         email = os.getenv("LABMAKER_ADMIN_EMAIL", "admin@labmaker.local")
-        password = os.getenv("LABMAKER_ADMIN_PASSWORD")
+        password = os.getenv("LABMAKER_ADMIN_PASSWORD", "admin123!")
         user = User.objects.filter(username=username).first()
 
         if not user and password:
@@ -211,7 +211,7 @@ class Command(BaseCommand):
         if user:
             RoleAssignment.objects.get_or_create(
                 user=user,
-                role=PlatformRole.PLATFORM_ADMIN,
+                role=PlatformRole.ADMIN,
                 lab=None,
             )
         return user

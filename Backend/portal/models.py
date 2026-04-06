@@ -50,4 +50,4 @@ class Announcement(models.Model):
     def get_absolute_url(self):
         """Expõe a rota canônica do detalhe da publicação."""
 
-        return reverse("portal:detalhe-publicacao", kwargs={"slug": self.slug})
+        return reverse("portal:detalhe-conteudo", kwargs={"slug": self.slug})

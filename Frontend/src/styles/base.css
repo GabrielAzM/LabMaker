@@ -6,8 +6,9 @@
   body {
     @apply min-h-screen bg-ink-975 font-sans text-zinc-100;
     background-image:
-      radial-gradient(circle at top right, rgba(243, 197, 55, 0.08), transparent 24rem),
-      linear-gradient(180deg, #090b0f 0%, #07080b 100%);
+      radial-gradient(circle at top right, rgba(243, 198, 47, 0.14), transparent 24rem),
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 20rem),
+      linear-gradient(180deg, #050608 0%, #090b10 54%, #06070a 100%);
   }
 
   main {
@@ -57,7 +58,7 @@
   input,
   select,
   textarea {
-    @apply w-full rounded-2xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-100 shadow-sm outline-none transition;
+    @apply w-full rounded-2xl border border-zinc-700 bg-black/60 px-4 py-3 text-sm text-zinc-100 shadow-sm outline-none transition;
     @apply placeholder:text-zinc-500 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/10;
   }
 

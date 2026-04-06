@@ -1,0 +1,91 @@
+{% extends "layouts/base_public.html" %}
+
+{% block title %}Espaço Aberto | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  <section class="pb-12 pt-12 sm:pt-16 lg:pb-16 lg:pt-20">
+    <div class="container-shell space-y-10">
+      <header class="spotlight-panel p-8 sm:p-10 lg:p-12">
+        <p class="section-kicker">Espaço Aberto</p>
+        <h1 class="mt-3 max-w-4xl text-5xl leading-[0.95] sm:text-6xl">Labs e conteúdos produzidos em uma camada pública de divulgação.</h1>
+        <p class="section-copy mt-5 max-w-3xl">
+          Esta é a vitrine geral do projeto. Aqui ficam os laboratórios, os destaques recentes e o conteúdo que precisa circular com clareza antes do acesso à área interna.
+        </p>
+        <div class="open-stat-grid mt-8">
+          <article class="stat-card">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Laboratórios ativos</p>
+            <strong class="mt-3 block text-4xl text-zinc-50">{{ labs_count }}</strong>
+          </article>
+          <article class="stat-card">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Conteúdos públicos</p>
+            <strong class="mt-3 block text-4xl text-zinc-50">{{ contents_count }}</strong>
+          </article>
+          <article class="stat-card">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Formações ativas</p>
+            <strong class="mt-3 block text-4xl text-zinc-50">{{ formations_count }}</strong>
+          </article>
+          <article class="stat-card">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Projetos públicos</p>
+            <strong class="mt-3 block text-4xl text-zinc-50">{{ projects_count }}</strong>
+          </article>
+        </div>
+      </header>
+
+      <section class="grid gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <article class="surface-panel p-8 sm:p-10">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="section-kicker">Rede aberta</p>
+              <h2 class="mt-2 text-3xl">Laboratórios em destaque</h2>
+            </div>
+            <a class="btn-secondary" href="{% url 'labs:lista' %}">Ver todos os labs</a>
+          </div>
+          <div class="space-y-4">
+            {% for lab in featured_labs %}
+              <article class="showcase-card">
+                <p class="section-kicker">{{ lab.region }}</p>
+                <h3 class="mt-2 text-2xl"><a class="hover:text-brand-300" href="{{ lab.get_absolute_url }}">{{ lab.name }}</a></h3>
+                <p class="mt-3 text-sm leading-7 text-zinc-300">{{ lab.summary }}</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="pill">{{ lab.location }}</span>
+                  {% if lab.contact_email %}
+                    <span class="pill">{{ lab.contact_email }}</span>
+                  {% endif %}
+                </div>
+              </article>
+            {% empty %}
+              <div class="empty-state">Ainda não existem laboratórios destacados no Espaço Aberto.</div>
+            {% endfor %}
+          </div>
+        </article>
+
+        <article class="surface-panel p-8 sm:p-10">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="section-kicker">Conteúdo produzido</p>
+              <h2 class="mt-2 text-3xl">Destaques recentes</h2>
+            </div>
+            <a class="btn-secondary" href="{% url 'portal:lista-conteudos' %}">Ver todos os conteúdos</a>
+          </div>
+          <div class="space-y-4">
+            {% for announcement in featured_contents %}
+              <article class="surface-muted p-5">
+                <p class="section-kicker">{{ announcement.get_category_display }}</p>
+                <h3 class="mt-2 text-2xl"><a class="hover:text-brand-300" href="{{ announcement.get_absolute_url }}">{{ announcement.title }}</a></h3>
+                <p class="mt-3 text-sm leading-7 text-zinc-300">{{ announcement.summary }}</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="pill">{{ announcement.published_at|date:"d/m/Y" }}</span>
+                  {% if announcement.lab %}
+                    <span class="pill">{{ announcement.lab.name }}</span>
+                  {% endif %}
+                </div>
+              </article>
+            {% empty %}
+              <div class="empty-state">Nenhum conteúdo público foi publicado até agora.</div>
+            {% endfor %}
+          </div>
+        </article>
+      </section>
+    </div>
+  </section>
+{% endblock %}

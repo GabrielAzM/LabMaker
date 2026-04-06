@@ -61,8 +61,11 @@ class TestesDeControleDeAcesso(TestCase):
     def test_guest_can_access_public_pages(self):
         public_urls = [
             reverse("portal:inicio"),
+            reverse("portal:espaco-aberto"),
             reverse("portal:sobre"),
             reverse("portal:contato"),
+            reverse("labs:lista"),
+            reverse("portal:lista-conteudos"),
             reverse("accounts:entrar"),
             reverse("accounts:cadastro"),
         ]
@@ -73,8 +76,8 @@ class TestesDeControleDeAcesso(TestCase):
     def test_public_home_hides_internal_navigation(self):
         response = self.client.get(reverse("portal:inicio"))
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Espaço Aberto")
         self.assertContains(response, "Entrar")
-        self.assertNotContains(response, f'href="{reverse("labs:lista")}"', html=False)
         self.assertNotContains(response, f'href="{reverse("academic:inicio")}"', html=False)
         self.assertNotContains(response, f'href="{reverse("projects:lista")}"', html=False)
 
@@ -82,17 +85,18 @@ class TestesDeControleDeAcesso(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse("portal:inicio"))
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Espaço Aberto")
         self.assertContains(response, "Abrir painel")
-        self.assertNotContains(response, f'href="{reverse("labs:lista")}"', html=False)
         self.assertNotContains(response, f'href="{reverse("academic:inicio")}"', html=False)
         self.assertNotContains(response, f'href="{reverse("projects:lista")}"', html=False)
 
     def test_guest_is_redirected_from_internal_sections(self):
         protected_urls = [
-            reverse("labs:lista"),
+            reverse("core:painel"),
+            reverse("labs:gestao-lista"),
             reverse("academic:inicio"),
             reverse("projects:lista"),
-            reverse("portal:lista-publicacoes"),
+            reverse("portal:gestao-conteudos"),
         ]
         for url in protected_urls:
             response = self.client.get(url)

@@ -2,34 +2,48 @@
 
 ## Objetivo
 
-O front foi reorganizado para separar com clareza a frente pública da área autenticada sem abandonar Django Templates como base principal. A ideia central é manter uma camada institucional enxuta para visitantes e um shell funcional para o uso diário depois do login.
+O front agora separa a plataforma em duas camadas bem explicitas:
 
-## Estrutura de templates
+1. `Espaco Aberto`: camada publica para divulgacao de laboratorios e conteudos produzidos.
+2. `Area autenticada`: camada logada para curso de formacao, projetos, aprovacoes e conteudo interno.
 
-- `Frontend/templates/layouts/base_public.html`: casca da área pública.
-- `Frontend/templates/layouts/base_private.html`: casca da área autenticada.
-- `Frontend/templates/partials/`: componentes reutilizáveis de navegação, alertas, hero, CTA, breadcrumbs e formulários.
-- `Frontend/templates/pages/public/`: páginas abertas ao visitante.
-- `Frontend/templates/pages/private/`: páginas internas por módulo.
+## Estrutura principal
 
-## Separação entre público e autenticado
+- `Frontend/templates/layouts/base_public.html`: casca da home, do Espaco Aberto e das paginas institucionais.
+- `Frontend/templates/layouts/base_private.html`: casca da area autenticada.
+- `Frontend/templates/pages/public/home.html`: home orientada a divulgacao.
+- `Frontend/templates/pages/public/open_space/`: telas publicas do Espaco Aberto.
+- `Frontend/templates/pages/private/labs/management_list.html`: listagem interna de gestao de laboratorios.
+- `Frontend/templates/pages/private/portal/management_list.html`: listagem interna de gestao de conteudos publicos.
+- `Frontend/templates/pages/private/management/`: formularios e confirmacoes compartilhadas pelos CRUDs.
 
-- A área pública trabalha com header simples, hero, seções institucionais curtas, CTA e footer.
-- A área autenticada usa barra superior, navegação lateral, hierarquia de títulos e blocos preparados para crescer com os módulos.
-- O shell público evita destacar links internos na navegação do visitante.
-- O shell privado concentra acesso a laboratórios, acadêmico, projetos, publicações e documentação.
+## Fluxos publicos
 
-## Pipeline de assets
+- `/`: home publica.
+- `/espaco-aberto/`: hub de divulgacao.
+- `/labs/`: catalogo publico de laboratorios.
+- `/labs/<slug>/`: detalhe publico de laboratorio.
+- `/espaco-aberto/conteudos/`: listagem publica de conteudos.
+- `/espaco-aberto/conteudos/<slug>/`: detalhe publico de conteudo.
 
-- Fonte de estilos: `Frontend/src/styles/`.
-- Fonte de scripts: `Frontend/src/scripts/`.
-- Build final: `Frontend/static/build/main.css` e `Frontend/static/js/app.js`.
-- Bibliotecas locais sincronizadas para `Frontend/static/vendor/` por `scripts/sync_frontend_vendor.mjs`.
+## Fluxos autenticados
 
-## Regras de manutenção
+- `/painel/`: area interna principal.
+- `/academico/`: formacao, turmas, presenca e certificados.
+- `/projetos/`: projetos e mural interno.
+- `/contas/perfil/`: perfil pessoal.
+- `/contas/aprovacoes/`: revisao de acesso.
+- `/labs/gestao/`: CRUD interno de laboratorios.
+- `/espaco-aberto/conteudos/gestao/`: CRUD interno de conteudos publicos.
 
-- Novas páginas públicas devem herdar `base_public.html`.
-- Novas páginas internas devem herdar `base_private.html`.
-- Componentes repetidos devem virar partial antes de duplicar marcação.
-- Mudanças visuais globais devem passar primeiro por `tokens.css`, `base.css` e `components.css`.
-- Não inserir assets remotos, CDNs ou fontes externas obrigatórias.
+## Navegacao
+
+- A navbar publica agora inclui `Espaco Aberto`.
+- A sidebar privada deixa de tratar laboratorios e publicacoes como modulos internos de leitura.
+- A gestao do Espaco Aberto aparece na area logada somente para perfis com permissao.
+
+## Regras de manutencao
+
+- Qualquer nova tela publica deve escolher se pertence a `home` ou `Espaco Aberto`.
+- CRUDs de divulgacao devem reutilizar os templates genericos em `pages/private/management/`.
+- Mudancas de rotas publicas ou privadas precisam ser refletidas em `Docs/regras-de-visibilidade.md` e `Docs/cruds-espaco-aberto.md`.

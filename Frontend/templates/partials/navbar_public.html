@@ -21,11 +21,13 @@
 
     <nav class="hidden items-center gap-2 md:flex">
       {% if request.user.is_authenticated %}
+        <a class="nav-link{% if '/espaco-aberto/' in request.path or '/labs/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:espaco-aberto' %}">Espaço Aberto</a>
         <a class="nav-link-strong" href="{% url 'core:painel' %}">Abrir painel</a>
         <a class="nav-link{% if '/contas/perfil/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:perfil' %}">Perfil</a>
         <a class="btn-secondary" href="{% url 'accounts:sair' %}">Sair</a>
       {% else %}
         <a class="nav-link{% if request.path == '/' %} nav-link-active{% endif %}" href="{% url 'portal:inicio' %}">Início</a>
+        <a class="nav-link{% if '/espaco-aberto/' in request.path or '/labs/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:espaco-aberto' %}">Espaço Aberto</a>
         <a class="nav-link{% if '/sobre/' in request.path %} nav-link-active{% endif %}" href="{% url 'portal:sobre' %}">Sobre</a>
         <a class="nav-link-strong{% if '/contas/entrar/' in request.path %} nav-link-active{% endif %}" href="{% url 'accounts:entrar' %}">Entrar</a>
         <a class="btn-primary" href="{% url 'accounts:cadastro' %}">Solicitar acesso</a>
@@ -36,11 +38,13 @@
   <div class="border-t border-white/6 md:hidden" x-cloak x-show="aberta" x-transition.opacity.duration.200ms>
     <nav class="container-shell flex flex-col gap-2 py-4">
       {% if request.user.is_authenticated %}
+        <a class="nav-link" href="{% url 'portal:espaco-aberto' %}" @click="fechar">Espaço Aberto</a>
         <a class="nav-link" href="{% url 'core:painel' %}" @click="fechar">Abrir painel</a>
         <a class="nav-link" href="{% url 'accounts:perfil' %}" @click="fechar">Perfil</a>
         <a class="btn-secondary" href="{% url 'accounts:sair' %}" @click="fechar">Sair</a>
       {% else %}
         <a class="nav-link" href="{% url 'portal:inicio' %}" @click="fechar">Início</a>
+        <a class="nav-link" href="{% url 'portal:espaco-aberto' %}" @click="fechar">Espaço Aberto</a>
         <a class="nav-link" href="{% url 'portal:sobre' %}" @click="fechar">Sobre</a>
         <a class="nav-link" href="{% url 'accounts:entrar' %}" @click="fechar">Entrar</a>
         <a class="btn-primary" href="{% url 'accounts:cadastro' %}" @click="fechar">Solicitar acesso</a>

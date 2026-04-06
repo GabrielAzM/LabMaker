@@ -1,0 +1,53 @@
+{% extends "layouts/base_private.html" %}
+
+{% block title %}Gestão de Conteúdos | {{ platform_name }}{% endblock %}
+
+{% block content %}
+  {% include "partials/breadcrumbs.html" with crumb_current="Gestão de conteúdos" %}
+
+  <section class="space-y-6">
+    <header class="space-y-4">
+      <p class="section-kicker">Espaço Aberto</p>
+      <h1 class="section-title">Gestão de conteúdos públicos</h1>
+      <p class="section-copy">
+        Publique materiais, notícias e editais que alimentam a home e a vitrine aberta da plataforma.
+      </p>
+      <a class="btn-primary" href="{% url 'portal:gestao-criar-conteudo' %}">Novo conteúdo</a>
+    </header>
+
+    <div class="space-y-5">
+      {% for announcement in announcements %}
+        <article class="surface-panel p-6 sm:p-8">
+          <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start">
+            <div class="space-y-4">
+              <div>
+                <p class="section-kicker">{{ announcement.get_category_display }}</p>
+                <h2 class="mt-2 text-2xl">{{ announcement.title }}</h2>
+                <p class="mt-3 text-sm leading-7 text-zinc-400">{{ announcement.summary }}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="pill">{{ announcement.published_at|date:"d/m/Y H:i" }}</span>
+                <span class="pill">{% if announcement.is_published %}Publicado{% else %}Rascunho{% endif %}</span>
+                {% if announcement.lab %}
+                  <span class="pill">{{ announcement.lab.name }}</span>
+                {% else %}
+                  <span class="pill">Global</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row xl:flex-col">
+              <a class="btn-secondary" href="{{ announcement.get_absolute_url }}">Ver público</a>
+              <a class="btn-secondary" href="{% url 'portal:gestao-editar-conteudo' announcement.slug %}">Editar</a>
+              <a class="btn-secondary" href="{% url 'portal:gestao-remover-conteudo' announcement.slug %}">Remover</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          Nenhum conteúdo público foi publicado dentro do seu escopo até o momento.
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

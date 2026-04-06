@@ -3,71 +3,144 @@
 {% block title %}Início | {{ platform_name }}{% endblock %}
 
 {% block content %}
-  <section class="pb-14 pt-12 sm:pt-16 lg:pb-20 lg:pt-20">
-    <div class="container-shell">
-      {% comment %}Hero público sem exposição de módulos internos: a navegação funcional fica no painel autenticado.{% endcomment %}
+  <section class="pb-14 pt-12 sm:pt-16 lg:pb-18 lg:pt-20">
+    <div class="container-shell space-y-10">
       {% if request.user.is_authenticated %}
+        {% url 'portal:espaco-aberto' as espaco_aberto_url %}
         {% url 'core:painel' as painel_url %}
-        {% url 'accounts:perfil' as perfil_url %}
-        {% include "partials/hero.html" with eyebrow="Ecossistema maker do DF" title="Uma presença digital única para formação, projetos e circulação de conhecimento maker." body="O Ecossistema-LabMaker reúne comunicação institucional e acesso aos ambientes de trabalho em uma interface clara, estável e preparada para uso contínuo." primary_url=painel_url primary_label="Abrir painel" secondary_url=perfil_url secondary_label="Ver perfil" aside_eyebrow="Visão institucional" aside_title="Um ponto de entrada sóbrio para uma rede pública em movimento." aside_body="A frente pública orienta, apresenta e acolhe. A operação diária segue em uma camada autenticada com navegação própria e leitura objetiva." %}
+        {% include "partials/hero.html" with eyebrow="Divulgação maker do DF" title="Uma home feita para divulgar a rede, os labs e os conteúdos produzidos." body="O LabMaker agora organiza sua camada aberta como Espaço Aberto: uma vitrine pública para apresentar laboratórios, destacar produções e orientar a entrada no ambiente interno." primary_url=espaco_aberto_url primary_label="Explorar Espaço Aberto" secondary_url=painel_url secondary_label="Abrir área interna" aside_eyebrow="Leitura rápida" aside_title="Primeiro a divulgação. Depois o trabalho interno." aside_body="A home prioriza comunicação institucional. Formação, curso e conteúdo reservado continuam concentrados no ambiente autenticado." aside_points=featured_labs %}
       {% else %}
+        {% url 'portal:espaco-aberto' as espaco_aberto_url %}
         {% url 'accounts:entrar' as entrar_url %}
-        {% url 'accounts:cadastro' as cadastro_url %}
-        {% include "partials/hero.html" with eyebrow="Ecossistema maker do DF" title="Uma presença digital única para formação, projetos e circulação de conhecimento maker." body="O Ecossistema-LabMaker reúne comunicação institucional e acesso aos ambientes de trabalho em uma interface clara, estável e preparada para uso contínuo." primary_url=entrar_url primary_label="Entrar" secondary_url=cadastro_url secondary_label="Solicitar acesso" aside_eyebrow="Visão institucional" aside_title="Um ponto de entrada sóbrio para uma rede pública em movimento." aside_body="A frente pública orienta, apresenta e acolhe. A operação diária segue em uma camada autenticada com navegação própria e leitura objetiva." %}
+        {% include "partials/hero.html" with eyebrow="Divulgação maker do DF" title="Uma home feita para divulgar a rede, os labs e os conteúdos produzidos." body="O LabMaker agora organiza sua camada aberta como Espaço Aberto: uma vitrine pública para apresentar laboratórios, destacar produções e orientar a entrada no ambiente interno." primary_url=espaco_aberto_url primary_label="Explorar Espaço Aberto" secondary_url=entrar_url secondary_label="Entrar" aside_eyebrow="Leitura rápida" aside_title="Primeiro a divulgação. Depois o trabalho interno." aside_body="A home prioriza comunicação institucional. Formação, curso e conteúdo reservado continuam concentrados no ambiente autenticado." %}
       {% endif %}
+
+      <section class="open-stat-grid">
+        <article class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Laboratórios</p>
+          <strong class="mt-3 block text-4xl text-zinc-50">{{ labs_count }}</strong>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">Unidades ativas compondo a rede aberta.</p>
+        </article>
+        <article class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Conteúdos</p>
+          <strong class="mt-3 block text-4xl text-zinc-50">{{ contents_count }}</strong>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">Notícias, materiais e editais já publicados.</p>
+        </article>
+        <article class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Formações</p>
+          <strong class="mt-3 block text-4xl text-zinc-50">{{ formations_count }}</strong>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">Percursos que seguem na área autenticada.</p>
+        </article>
+        <article class="stat-card">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Projetos</p>
+          <strong class="mt-3 block text-4xl text-zinc-50">{{ projects_count }}</strong>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">Frentes públicas já em circulação.</p>
+        </article>
+      </section>
     </div>
   </section>
 
   <section class="pb-12 lg:pb-16">
     <div class="container-shell">
-      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <article class="surface-panel surface-border p-8 sm:p-10">
-          <p class="section-kicker">Sobre o ecossistema</p>
-          <h2 class="mt-3 section-title">Uma base comum para divulgar ações, organizar jornadas e sustentar memória técnica.</h2>
+      <div class="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <article class="spotlight-panel p-8 sm:p-10">
+          <p class="section-kicker">Espaço Aberto</p>
+          <h2 class="mt-3 section-title">A camada pública reúne labs, presença institucional e conteúdo produzido.</h2>
           <div class="mt-5 space-y-4 text-base leading-8 text-zinc-300">
             <p>
-              O LabMaker articula comunicação institucional, percursos formativos e acompanhamento de iniciativas em uma única estrutura digital.
+              O visitante encontra a rede ativa, entende o que cada laboratório publica e navega por conteúdos sem depender de login.
             </p>
             <p>
-              A interface pública prioriza leitura, clareza e orientação. A área autenticada concentra o trabalho contínuo com uma linguagem visual mais funcional.
+              O acesso autenticado fica reservado para cursos de formação, operação acadêmica, projetos e material interno.
             </p>
+          </div>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a class="btn-primary" href="{% url 'portal:espaco-aberto' %}">Abrir Espaço Aberto</a>
+            <a class="btn-secondary" href="{% url 'labs:lista' %}">Ver laboratórios</a>
           </div>
         </article>
 
         <article class="surface-panel p-8 sm:p-10">
-          <p class="section-kicker">Eixos de atuação</p>
-          <div class="mt-5 space-y-6">
-            <div class="border-b border-white/6 pb-6">
-              <h3 class="text-2xl">Formação contínua</h3>
-              <p class="mt-3 text-base leading-7 text-zinc-400">
-                Trilhas, oficinas e turmas organizadas com uma experiência clara para acompanhamento e inscrição.
-              </p>
-            </div>
-            <div class="border-b border-white/6 pb-6">
-              <h3 class="text-2xl">Projetos colaborativos</h3>
-              <p class="mt-3 text-base leading-7 text-zinc-400">
-                Espaço para conectar equipes, acompanhar candidaturas e registrar evolução de iniciativas.
-              </p>
-            </div>
-            <div>
-              <h3 class="text-2xl">Documentação aberta</h3>
-              <p class="mt-3 text-base leading-7 text-zinc-400">
-                Registro técnico e organizacional mantido de forma local, versionável e preparado para replicação.
-              </p>
-            </div>
+          <p class="section-kicker">Área interna</p>
+          <h2 class="mt-3 text-3xl">O que continua logado</h2>
+          <div class="mt-6 space-y-4">
+            <article class="stack-item-compact">
+              <h3 class="text-base">Curso de formação</h3>
+              <p class="mt-2 text-sm text-zinc-400">Inscrições, turmas, presença e certificados seguem protegidos.</p>
+            </article>
+            <article class="stack-item-compact">
+              <h3 class="text-base">Conteúdo interno</h3>
+              <p class="mt-2 text-sm text-zinc-400">Mural de projetos, aprovações e documentação operacional continuam na área autenticada.</p>
+            </article>
+            <article class="stack-item-compact">
+              <h3 class="text-base">Perfis do sistema</h3>
+              <p class="mt-2 text-sm text-zinc-400">O fluxo passa a trabalhar com administrador, professor e aluno.</p>
+            </article>
           </div>
         </article>
       </div>
     </div>
   </section>
 
+  <section class="pb-12 lg:pb-16">
+    <div class="container-shell grid gap-6 xl:grid-cols-2">
+      <section class="surface-panel p-8 sm:p-10">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="section-kicker">Labs em foco</p>
+            <h2 class="text-3xl">Unidades em destaque</h2>
+          </div>
+          <a class="btn-secondary" href="{% url 'labs:lista' %}">Catálogo completo</a>
+        </div>
+        <div class="space-y-4">
+          {% for lab in featured_labs %}
+            <article class="showcase-card">
+              <p class="section-kicker">{{ lab.region }}</p>
+              <h3 class="mt-2 text-2xl"><a class="hover:text-brand-300" href="{{ lab.get_absolute_url }}">{{ lab.name }}</a></h3>
+              <p class="mt-3 text-sm leading-7 text-zinc-300">{{ lab.summary }}</p>
+            </article>
+          {% empty %}
+            <div class="empty-state">Ainda não há laboratórios destacados para a home.</div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="surface-panel p-8 sm:p-10">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="section-kicker">Conteúdo produzido</p>
+            <h2 class="text-3xl">Publicações recentes</h2>
+          </div>
+          <a class="btn-secondary" href="{% url 'portal:lista-conteudos' %}">Todos os conteúdos</a>
+        </div>
+        <div class="space-y-4">
+          {% for announcement in recent_contents %}
+            <article class="surface-muted p-5">
+              <p class="section-kicker">{{ announcement.get_category_display }}</p>
+              <h3 class="mt-2 text-2xl"><a class="hover:text-brand-300" href="{{ announcement.get_absolute_url }}">{{ announcement.title }}</a></h3>
+              <p class="mt-3 text-sm leading-7 text-zinc-300">{{ announcement.summary }}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="pill">{{ announcement.published_at|date:"d/m/Y" }}</span>
+                {% if announcement.lab %}
+                  <span class="pill">{{ announcement.lab.name }}</span>
+                {% endif %}
+              </div>
+            </article>
+          {% empty %}
+            <div class="empty-state">Nenhuma publicação pública apareceu na home ainda.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </section>
+
   {% if request.user.is_authenticated %}
     {% url 'core:painel' as painel_url %}
-    {% url 'accounts:perfil' as perfil_url %}
-    {% include "partials/cta_section.html" with kicker="Próximo passo" title="Siga para a área adequada ao seu momento na plataforma." body="A entrada começa pela autenticação. Depois disso, a navegação interna conduz com mais foco para formações, projetos e acompanhamento cotidiano." primary_url=painel_url primary_label="Ir para a área interna" secondary_url=perfil_url secondary_label="Abrir perfil" %}
+    {% url 'portal:espaco-aberto' as espaco_aberto_url %}
+    {% include "partials/cta_section.html" with kicker="Próximo passo" title="Use a home para divulgar e a área autenticada para operar." body="A camada aberta apresenta a rede. A camada logada mantém o fluxo de formação, projetos e gestão interna sob perfis de administrador, professor e aluno." primary_url=painel_url primary_label="Ir para área interna" secondary_url=espaco_aberto_url secondary_label="Voltar ao Espaço Aberto" %}
   {% else %}
-    {% url 'accounts:entrar' as entrar_url %}
     {% url 'accounts:cadastro' as cadastro_url %}
-    {% include "partials/cta_section.html" with kicker="Próximo passo" title="Siga para a área adequada ao seu momento na plataforma." body="A entrada começa pela autenticação. Depois disso, a navegação interna conduz com mais foco para formações, projetos e acompanhamento cotidiano." primary_url=entrar_url primary_label="Entrar" secondary_url=cadastro_url secondary_label="Solicitar acesso" %}
+    {% url 'accounts:entrar' as entrar_url %}
+    {% include "partials/cta_section.html" with kicker="Acesso interno" title="Depois da divulgação, o próximo passo é entrar com o perfil certo." body="Professores e alunos solicitam acesso pela plataforma. O perfil administrador fica restrito à gestão interna." primary_url=cadastro_url primary_label="Solicitar acesso" secondary_url=entrar_url secondary_label="Entrar" %}
   {% endif %}
 {% endblock %}

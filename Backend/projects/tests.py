@@ -21,33 +21,33 @@ class TestesFluxoDeProjetos(TestCase):
             description="Descrição",
             location="DF",
         )
-        self.coordinator = User.objects.create_user(
-            username="coordproj",
+        self.teacher = User.objects.create_user(
+            username="professorproj",
             password="senha-forte-123",
-            email="coordproj@example.com",
-            full_name="Coordenador de Projeto",
+            email="professorproj@example.com",
+            full_name="Professor de Projeto",
             approval_status=ApprovalStatus.APPROVED,
         )
         RoleAssignment.objects.create(
-            user=self.coordinator,
-            role=PlatformRole.LAB_COORDINATOR,
+            user=self.teacher,
+            role=PlatformRole.TEACHER,
             lab=self.lab,
         )
-        self.participant = User.objects.create_user(
-            username="membro",
+        self.student = User.objects.create_user(
+            username="aluno",
             password="senha-forte-123",
-            email="membro@example.com",
-            full_name="Membro Potencial",
+            email="aluno@example.com",
+            full_name="Aluno Potencial",
             approval_status=ApprovalStatus.APPROVED,
         )
         RoleAssignment.objects.create(
-            user=self.participant,
-            role=PlatformRole.PARTICIPANT,
+            user=self.student,
+            role=PlatformRole.STUDENT,
             lab=self.lab,
         )
         self.project = Project.objects.create(
             lab=self.lab,
-            coordinator=self.coordinator,
+            coordinator=self.teacher,
             title="Projeto de Documentação",
             slug="projeto-documentacao",
             summary="Resumo",
@@ -58,17 +58,17 @@ class TestesFluxoDeProjetos(TestCase):
         )
 
     def test_project_application_and_approval(self):
-        self.client.force_login(self.participant)
+        self.client.force_login(self.student)
         response = self.client.post(
             reverse("projects:candidatar", args=[self.project.slug]),
             {"motivation": "Quero contribuir com documentação e fluxo."},
         )
         self.assertRedirects(response, reverse("projects:detalhe", args=[self.project.slug]))
 
-        application = ProjectApplication.objects.get(project=self.project, applicant=self.participant)
+        application = ProjectApplication.objects.get(project=self.project, applicant=self.student)
         self.assertEqual(application.status, ApplicationStatus.PENDING)
 
-        self.client.force_login(self.coordinator)
+        self.client.force_login(self.teacher)
         self.client.post(
             reverse("projects:avaliar-candidatura", args=[application.pk]),
             {"action": "approve", "notes": "Aprovado para a equipe."},
@@ -77,5 +77,5 @@ class TestesFluxoDeProjetos(TestCase):
         application.refresh_from_db()
         self.assertEqual(application.status, ApplicationStatus.APPROVED)
         self.assertTrue(
-            ProjectMembership.objects.filter(project=self.project, user=self.participant).exists()
+            ProjectMembership.objects.filter(project=self.project, user=self.student).exists()
         )
